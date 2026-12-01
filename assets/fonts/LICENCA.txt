@@ -1,0 +1,13 @@
+Fontes da marca servidas com o site: arquivos originais, apenas recomprimidos em WOFF2 (sem modificação).
+Licença: SIL Open Font License 1.1 — o aviso de direitos autorais e a licença de cada fonte seguem abaixo,
+como constam dentro dos próprios arquivos.
+
+Saira Condensed
+Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name "Saira".
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
+
+Sora
+Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+https://scripts.sil.org/OFL

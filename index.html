@@ -1,0 +1,2225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
+<!-- O build (build/publica.py) troca a permissão de código abaixo ('unsafe-inline') pelo hash SHA-256 do único bloco de código desta página. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZX+wBrDE0lx9tJ94YKVtjqZyWzUlU5SGR74IGCe0Wxs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Painel da obra — acesso dos sócios</title>
+<link rel="icon" href="data:,">
+<style>
+/* Padrão visual dos relatórios oficiais Accelerato: faixa em gradiente, títulos Saira Condensed em maiúsculas, corpo Sora. Tema claro.
+   As fontes da marca são servidas daqui mesmo (assets/fonts, geradas por build/fontes.py): a página não chama nenhum outro servidor. */
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/saira-condensed-800.woff2) format('woff2')}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/saira-condensed-900.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/sora-400.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/sora-600.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/sora-700.woff2) format('woff2')}
+:root{
+  color-scheme:only light;
+  --magenta:#D7298F;--cyan:#00B9CD;--ink:#15242b;--soft:#f5f8f9;--line:#e6ebed;--green:#0e8a4d;--amber:#b26a00;--red:#c0392b;--mut:#5b6c72;
+  --borda:#7d8e94;--traco:#cfd9dc;      /* cinzas de apoio (borda de campo com contraste 3:1 e tracejados), da família ink/mut */
+  --mag-soft:#fdf3f8;--cy-soft:#e9f9fb;--gr-soft:#eefaf3;--am-soft:#fff8e6;--rd-soft:#fdecea;
+  --am-ink:#7a4a00;      /* âmbar escuro para texto (contraste 7,5:1 no branco): o valor médio da previsão geral */
+  --grad:linear-gradient(90deg,var(--magenta),var(--cyan));
+  --gradv:linear-gradient(180deg,var(--magenta),var(--cyan));
+  --gradd:linear-gradient(135deg,var(--magenta),var(--cyan));
+  --fd:'Saira Condensed','Roboto Condensed','sans-serif-condensed','Arial Narrow',sans-serif;
+  --fb:'Sora','Segoe UI',system-ui,sans-serif;
+  --abas:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;background:var(--soft)}
+/* com o painel aberto a barra de rolagem tem lugar reservado (abrir uma janela não desloca a página); na tela de acesso, não */
+html.aberto{scrollbar-gutter:stable}
+html.janela{background:linear-gradient(rgba(21,36,43,.58),rgba(21,36,43,.58)),var(--soft)}
+html.janela.escura{background:var(--ink)}
+body{font-family:var(--fb);font-size:15px;line-height:1.5;color:var(--ink);background:var(--soft);min-height:100vh;-webkit-font-smoothing:antialiased}
+body.travado{overflow:hidden}
+[hidden]{display:none!important}
+img{max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.topbar{height:7px;background:var(--grad)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mut{color:var(--mut)}
+.peq{font-size:12.5px}
+
+/* ───────── botões e campos ───────── */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--traco);background:#fff;color:var(--ink);font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;transition:border-color .15s,background .15s,transform .1s}
+.bt svg{width:18px;height:18px}
+.bt:hover{border-color:var(--ink)}
+.bt:active{transform:translateY(1px)}
+.bt.pri{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:700;font-size:16px;min-height:50px}
+.bt.pri:hover{box-shadow:inset 0 0 0 99px rgba(21,36,43,.12)}
+.bt[disabled]{opacity:.65;cursor:progress}
+.bt.lk{border:0;background:none;padding:0 4px;color:var(--magenta);font-weight:700}
+.bt.lk:hover{text-decoration:underline}
+.cp{width:100%;min-height:48px;border:1.5px solid var(--borda);border-radius:10px;padding:0 13px;font-size:16px;background:#fff;color:var(--ink)}
+.cp:focus{outline:3px solid rgba(215,41,143,.28);outline-offset:0;border-color:var(--magenta)}
+select.cp{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgb(21,36,43)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:18px;text-overflow:ellipsis}
+.gira{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:gira .7s linear infinite;flex:0 0 auto}
+.gira.esc{border-color:var(--line);border-top-color:var(--magenta)}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ───────── tela de acesso ───────── */
+.acesso{min-height:calc(100vh - 7px);min-height:calc(100dvh - 7px);display:grid;place-items:center;padding:28px 18px 40px;background:
+  radial-gradient(60% 34% at 0% 100%,rgba(215,41,143,.07),transparent 70%),
+  radial-gradient(60% 34% at 100% 100%,rgba(0,185,205,.09),transparent 70%),#fff}
+.ac-cx{width:100%;max-width:400px;text-align:center}
+.ac-logo{display:block;width:min(236px,62vw);height:auto;margin:0 auto 34px}
+.ac-cx h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(30px,10vw,38px);line-height:1.02;letter-spacing:.005em}
+.ac-cx h1 span{display:block;color:var(--magenta)}
+.ac-sub{display:inline-flex;align-items:center;gap:8px;margin:14px 0 26px;font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:14.5px;color:var(--mut)}
+.ac-sub svg{width:17px;height:17px}
+.ac-sub::before,.ac-sub::after{content:'';width:22px;height:2px;background:var(--grad);border-radius:2px}
+.ac-form{text-align:left;display:grid;gap:12px}
+.ac-form label.rot{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;color:var(--mut);margin-bottom:-6px}
+.ac-campo{position:relative}
+.ac-campo .cp{padding-right:92px;min-height:52px}
+.ac-ver{position:absolute;right:4px;top:4px;bottom:4px;min-width:80px;border:0;background:none;border-radius:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.ac-ver:hover{color:var(--ink);background:var(--soft)}
+.ac-lembra{display:flex;align-items:center;gap:11px;min-height:44px;font-size:14px;cursor:pointer;user-select:none}
+.ac-lembra input{width:22px;height:22px;accent-color:var(--magenta);flex:0 0 auto}
+.ac-erro{display:flex;gap:10px;align-items:flex-start;background:var(--rd-soft);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:10px 13px;font-size:14px;text-align:left}
+.ac-erro .bt{margin-top:8px;min-height:44px}
+.ac-info{background:var(--cy-soft);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:10px 13px;font-size:14px;text-align:left}
+.ac-abrindo{display:flex;align-items:center;justify-content:center;gap:12px;min-height:120px;color:var(--mut);font-size:15px}
+.ac-pe{margin-top:26px;font-size:12.5px;color:var(--mut);line-height:1.55}
+
+/* ───────── cabeçalho e abas ───────── */
+.cab{background:#fff;border-bottom:1px solid var(--line)}
+.cab-in{max-width:1180px;margin:0 auto;padding:16px 16px 13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 14px;align-items:center}
+.cab-logo{display:block;height:42px;width:auto}
+.cab-t{grid-column:1/-1;min-width:0}
+.co{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:13px;color:var(--mut);line-height:1.2}
+.tipo{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(24px,7.4vw,29px);line-height:1.04;color:var(--magenta)}
+.un{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:18px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.cab-atu{font-size:12px;color:var(--mut);margin-top:3px}
+@media(max-width:759px){      /* celular: cabeçalho compacto, para o essencial do painel caber na primeira tela */
+  .cab-in{padding:10px 16px 9px;gap:6px 14px}
+  .cab-logo{height:36px}
+  .co,.un{display:none}
+  .tipo{font-size:clamp(20px,6.2vw,24px)}
+  .cab-atu{margin-top:1px}
+}
+.abas{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px rgba(21,36,43,.35)}
+/* v1.3 — cinco abas: cada uma com a largura do próprio rótulo (nunca menos que a palavra mais longa) e a sobra dividida entre
+   elas; "Gastos e previsão" quebra em duas linhas no celular. Se um aparelho mais estreito que 360 px não comportar as cinco, a
+   barra rola na horizontal, sem barra de rolagem à vista, e a aba escolhida é trazida para dentro (mostraAba) */
+.abas-in{max-width:1180px;margin:0 auto;display:flex;height:var(--abas);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.abas-in::-webkit-scrollbar{display:none}
+.aba{position:relative;flex:1 1 auto;min-width:min-content;border:0;background:none;padding:0 6px;font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:14.5px;line-height:1.08;color:var(--mut);text-align:center}
+@media(max-width:430px){.aba{font-size:13.5px;letter-spacing:.01em}}
+@media(max-width:379px){.aba{letter-spacing:0;padding:0 4px}}
+.aba:hover{color:var(--ink)}
+.aba[aria-selected="true"]{color:var(--magenta)}
+.aba[aria-selected="true"]::after{content:'';position:absolute;left:6px;right:6px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--grad)}
+.aba:focus-visible{outline-offset:-4px}
+.conteudo{max-width:1180px;margin:0 auto;padding:14px 12px 30px}
+.painel{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+
+/* ───────── blocos ───────── */
+.cx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 15px;min-width:0;animation:sobe .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.calmo .cx{animation:none}
+.cx-h{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
+.t{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.1;letter-spacing:.01em;display:flex;align-items:center;gap:9px}
+.t::before{content:'';width:9px;height:19px;border-radius:3px;background:var(--gradd);flex:0 0 auto}
+.cx-s{font-size:12.5px;color:var(--mut)}
+.t3{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:16px;line-height:1.15;letter-spacing:.02em}
+.kl{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.05em;color:var(--mut);line-height:1.2}
+.ks{font-size:12.5px;color:var(--mut);line-height:1.4}
+.kv{font-family:var(--fd);font-weight:900;font-size:26px;line-height:1.06;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi{position:relative;border:1px solid var(--line);border-radius:10px;padding:11px 13px 10px 17px;background:#fff;overflow:hidden;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "s v";align-items:center;gap:1px 12px}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gradv)}
+.kpi .kl{grid-area:l}.kpi .kv{grid-area:v;text-align:right}.kpi .ks{grid-area:s}
+.kpi.km::before{background:var(--ink)}.kpi.ko::before{background:var(--magenta)}.kpi.kc::before{background:var(--cyan)}
+.g2{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.rs{font-size:.66em;font-weight:800;color:var(--mut);letter-spacing:.02em}
+
+/* investido */
+.hero{position:relative;overflow:hidden;padding-top:20px}
+.hero::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.hero-v{font-family:var(--fd);font-weight:900;color:var(--magenta);font-size:clamp(32px,10.4vw,58px);line-height:1;margin:5px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.resumo{font-size:14px;line-height:1.55;margin:10px 0 2px;padding:10px 12px;border-left:3px solid var(--ink);background:var(--soft);border-radius:0 8px 8px 0}
+.resumo b{font-weight:700}
+.resumo .num{font-weight:700}
+.split{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:14px 0 12px;gap:2px}
+.split span{display:block;height:100%}
+.split .s-m{background:var(--ink)}
+.split .s-o{background:var(--magenta);flex:1 0 7px}
+
+/* v1.5 — previsão geral da obra: o custo total esperado (já gasto + a pagar dos orçamentos recebidos + valor médio do que falta
+   orçar), em destaque logo depois do investido. O valor médio aparece listrado (âmbar), para não parecer dinheiro certo */
+.pg-n{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 40px;margin:8px 0 2px}
+.pg-n>div{min-width:0}
+.pg-r{font-size:13px;font-weight:600;color:var(--mut);line-height:1.3}
+.pg-v{font-family:var(--fd);font-weight:900;color:var(--ink);font-size:clamp(32px,10.4vw,54px);line-height:1;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-o .pg-v{font-size:clamp(29px,9.2vw,48px)}
+.pg-f{margin-top:10px}
+.pg-b{display:flex;gap:2px;height:14px;border-radius:8px;overflow:hidden;background:var(--line);margin:14px 0 6px}
+.pg-b span{display:block;height:100%;min-width:5px;flex:0 1 0}
+.pg-m{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 auto;margin-top:4px}
+.pg-b .pg-g,.pg-g .pg-m{background:var(--ink)}
+.pg-b .pg-a,.pg-a .pg-m{background:var(--magenta)}
+.pg-b .pg-e,.pg-e .pg-m{background:repeating-linear-gradient(135deg,var(--amber) 0 4px,var(--am-soft) 4px 8px)}
+.pg-e .pg-m{box-shadow:inset 0 0 0 1px var(--amber)}
+.pg-l dt{display:flex;gap:9px;align-items:flex-start;color:var(--ink)}
+.pg-l dt>span{min-width:0}
+.pg-l dd.ad{color:var(--mut);font-weight:600}
+.pg-l .pg-e dd:not(.ad){color:var(--am-ink)}      /* o valor médio é estimativa: âmbar escuro, como a listra */
+.pg-nt{font-size:13px;line-height:1.45;margin-top:10px}
+/* aba Gastos e previsão: a mesma previsão numa linha, acima dos números dos orçamentos */
+.pg-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;background:var(--soft);border-left:4px solid var(--ink);border-radius:0 10px 10px 0;padding:8px 12px 8px 14px;margin:0 0 12px;font-size:14px;line-height:1.45}
+.pg-linha p{min-width:0}
+.pg-linha b.num{font-family:var(--fd);font-weight:900;font-size:30px;line-height:1.1}      /* maior que os KPIs do bloco (.kv, 26px): a previsão geral é o maior número dele */
+.pg-linha span.num{font-weight:700}
+
+/* aportes: comparação */
+.duo{display:grid;gap:7px}
+.duo-s{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px}
+.duo-n{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;line-height:1.15;overflow-wrap:break-word;min-width:0}
+.duo-v{font-family:var(--fd);font-weight:900;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.duo-p{grid-column:1/-1;font-size:12.5px;color:var(--mut);padding-left:17px}
+.pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);flex:0 0 auto}
+.pt.p0{background:var(--magenta)}.pt.p1{background:var(--cyan)}.pt.p2,.pt.po{background:var(--ink)}
+.pt.pi{background:linear-gradient(90deg,var(--magenta) 50%,var(--cyan) 50%)}
+.pt.oco{background:none;box-shadow:inset 0 0 0 1.5px var(--borda)}
+.pt.tr{height:2px;border-radius:2px;background:var(--borda)}      /* traço: não haverá documento (neutro, nem pendente nem anexado) */
+.pt.ok{background:var(--green)}.pt.al{background:var(--amber)}.pt.er{background:var(--red)}.pt.cy{background:var(--cyan)}.pt.mg{background:var(--magenta)}
+.barra2{position:relative;margin:14px 0 22px}
+.barra2-t{display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--line);gap:2px}
+.barra2 .sg{display:block;height:100%;min-width:3px}
+.sg.p0{background:var(--magenta)}.sg.p1{background:var(--cyan)}.sg.p2{background:var(--ink)}
+.meio{position:absolute;top:-4px;height:24px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.meio em{position:absolute;top:25px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
+.equi{border-left:4px solid var(--magenta);background:var(--mag-soft);border-radius:0 10px 10px 0;padding:12px 14px}
+.equi.ok{border-color:var(--green);background:var(--gr-soft)}
+.equi b{display:block;font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:19px;line-height:1.15;letter-spacing:.01em;margin-bottom:3px}
+.equi p{font-size:14px;line-height:1.5}
+.equi p .num{font-weight:700}
+
+/* extrato (rótulo à esquerda, valor à direita) */
+.ext{display:grid}
+.ext>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px dashed var(--traco)}
+.ext>div:last-child{border-bottom:0}
+.ext dt{font-size:13.5px;color:var(--mut);min-width:0}
+.ext dt small{display:block;font-size:11.5px;line-height:1.3}
+.ext dd{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ext .forte dt{color:var(--ink);font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.03em}
+.ext .forte dd{font-family:var(--fd);font-weight:900;font-size:23px;line-height:1.1}
+.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.prog span{display:block;height:100%;min-width:0;border-radius:6px;background:var(--grad)}
+.nota-cx{background:var(--cy-soft);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:10px 13px;font-size:13.5px;margin-top:12px}
+
+/* estados vazios */
+.vazio{border:1.5px dashed var(--traco);border-radius:12px;padding:22px 16px 20px;text-align:center;color:var(--mut);background:linear-gradient(180deg,#fff,var(--soft));font-size:14px;line-height:1.5}
+.vazio svg{width:42px;height:42px;stroke:url(#gd);stroke-width:1.5;margin-bottom:8px}
+.vazio b{display:block;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.04em;color:var(--ink);margin-bottom:2px}
+.vazio.min{padding:16px 14px}
+.vazio.semc .selo{margin-bottom:8px}
+.vazio.semc p{color:var(--ink)}
+.vazio.semc p+p{color:var(--mut);margin-top:2px}
+
+/* prazo */
+.prz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prz .kpi{display:block;padding:11px 12px 11px 16px}
+.prz .dias{font-family:var(--fd);font-weight:900;font-size:50px;line-height:.95;font-variant-numeric:tabular-nums;margin:4px 0 2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.prz .dias small{font-size:17px;font-weight:800;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}
+.prz .venc .dias{color:var(--red)}
+.prz .lim::before{background:var(--ink)}
+
+/* linha do tempo */
+.tl{position:relative;padding:14px 16px 36px}
+.tl-trilho{position:relative;height:10px;border-radius:6px;background:var(--line)}
+.tl-pass{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--grad);opacity:.55}
+/* o rótulo do mês fica abaixo do alcance dos marcadores (o losango da Meta desce até uns 20 px): marcador e rótulo não se sobrepõem */
+.tl-mes{position:absolute;top:27px;transform:translateX(-50%);font-size:11px;line-height:1;color:var(--mut);white-space:nowrap}
+.tl-mes::before{content:'';position:absolute;left:50%;top:-17px;width:1px;height:6px;background:var(--borda)}
+.tl-m{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #fff;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.tl-m.meta{background:var(--magenta);box-shadow:0 0 0 1.5px var(--magenta);border-radius:4px;transform:rotate(45deg)}
+.tl-m.lim{background:var(--red);box-shadow:0 0 0 1.5px var(--red);border-radius:4px}
+.tl-leg{list-style:none;display:grid;gap:6px;font-size:13.5px;margin-top:4px}
+.tl-leg li{display:flex;align-items:center;gap:10px;line-height:1.35}
+.tl-leg b{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14.5px}
+.mk{width:12px;height:12px;border-radius:50%;background:var(--ink);flex:0 0 auto}
+.mk.meta{background:var(--magenta);border-radius:3px;transform:rotate(45deg)}
+.mk.lim{background:var(--red);border-radius:3px}
+.mk.fx{width:20px;height:8px;border-radius:4px;background:var(--borda)}
+
+/* categorias */
+.cats{list-style:none;display:grid;gap:13px}
+.cat-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cat-n{font-weight:600;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.cat-v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:5px 0 4px}
+.cat-bar span{display:block;height:100%;min-width:4px;border-radius:6px;background:var(--grad)}
+.cat-bar span.fora{background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(255,255,255,.16) 9px 13px),var(--ink)}
+.cat-sub{font-size:12px;color:var(--mut)}
+
+/* listas de lançamentos */
+.lst{list-style:none;display:grid;gap:8px}
+.g{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+.g:hover{border-color:var(--borda);box-shadow:0 4px 12px -8px rgba(21,36,43,.4)}
+.g-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.g-d{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.g-v{font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.g-t{grid-column:1/-1;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.g-t small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.g-x{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:5px}
+.g-x .chip{border:0;background:none;padding:0;border-radius:0;font-size:12.5px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink);max-width:100%}
+.lst-h{display:none}
+.selo{display:inline-flex;align-items:center;gap:6px;font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:13px;line-height:1.2;padding:4px 9px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.selo.ok{background:var(--gr-soft);border-color:#bfe3cf}.selo.al{background:var(--am-soft);border-color:#f0dca8}.selo.er{background:var(--rd-soft);border-color:#f2c4be}.selo.cy{background:var(--cy-soft);border-color:#b5e6ed}.selo.mg{background:var(--mag-soft);border-color:#f3c5df}
+.mais{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* próximos pagamentos */
+.prox{list-style:none;display:grid}
+.prox li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px dashed var(--traco);align-items:baseline}
+.prox li:last-child{border-bottom:0;padding-bottom:2px}
+.prox li:first-child{padding-top:2px}
+.prox .px-t{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.prox .px-t small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.prox .px-v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.prox .px-d{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-top:3px}
+
+/* aportes */
+.socs{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.soc{position:relative;overflow:hidden;padding-top:20px}
+.soc::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--magenta)}
+.soc.p1::before{background:var(--cyan)}.soc.p2::before{background:var(--ink)}
+.soc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.soc-h h3{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:25px;line-height:1.05;overflow-wrap:break-word}
+.soc-h>div{min-width:0}
+.soc-h p{font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.soc-tot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.soc-tot .kv{font-size:clamp(28px,8.6vw,36px)}
+.soc-pct{font-family:var(--fd);font-weight:800;font-size:18px;color:var(--mut);white-space:nowrap}
+.rola{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+.tb th{background:var(--ink);color:#fff;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.04em;text-align:left;padding:8px 10px;white-space:nowrap}
+.tb th:first-child{border-radius:8px 0 0 0}.tb th:last-child{border-radius:0 8px 0 0}
+.tb td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+.tb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tb tr.soma td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;background:var(--soft)}
+.tb tr.soma.meio-s td{border-top:0;font-weight:600;padding-top:2px}
+.tb tr.soma.fim-s td{border-top:1px solid var(--borda)}
+.tb tr.soma.fim-s .n{font-family:var(--fd);font-weight:900;font-size:19px;line-height:1.1}
+.tb td span>small{font-size:12px}
+.tb .nq{white-space:nowrap}
+.tb .c-desc{min-width:230px}
+.tb .pt{margin-right:7px}
+.tb .bt{padding:0 12px;font-size:13px}
+.rec{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.rec+.rec{margin-top:8px}
+.rec>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px 8px 14px;cursor:pointer;user-select:none}
+.rec>summary::-webkit-details-marker{display:none}
+.rec>summary .rec-t{flex:1;min-width:0;font-weight:600;line-height:1.3}
+.rec>summary .rec-t small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.rec>summary .rec-v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec>summary svg{width:20px;height:20px;color:var(--mut);transition:transform .2s}
+.rec[open]>summary svg{transform:rotate(90deg)}
+.rec[open]>summary{border-bottom:1px solid var(--line);background:var(--soft)}
+.rec-c{padding:10px}
+.rec.sem{padding:13px 14px;color:var(--mut);font-size:14px}
+.rec.sem b{color:var(--ink);font-weight:600}
+
+/* orçamentos */
+.orcs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.orc{border:1px solid var(--line);border-radius:12px;padding:14px 13px;min-width:0;background:#fff}
+.orc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.orc-h h3{font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.orc-h p{font-size:12.5px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
+.orc .obs{font-size:13px;color:var(--mut);margin:8px 0 0}
+.orc .rec{margin-top:10px}
+.orc>.bt{margin-top:10px;width:100%}
+.parc{list-style:none;display:grid}
+.parc li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:9px 2px;border-bottom:1px dashed var(--traco)}
+.parc li:last-child{border-bottom:0}
+.parc .pc-n{font-family:var(--fd);font-weight:800;font-size:15px;color:var(--mut);min-width:34px}
+.parc .pc-d{font-size:13.5px;font-variant-numeric:tabular-nums}
+.parc .pc-v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.parc .pc-s{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.parc .bt.lk{font-size:13px;margin:-6px 0}
+
+/* filtros dos gastos */
+.filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f-busca,.f-larga{grid-column:1/-1}
+.filtros select.cp{padding:0 34px 0 10px;background-position:right 9px center}
+.f-cp{position:relative}
+.f-busca svg{position:absolute;left:13px;top:50%;width:19px;height:19px;margin-top:-9.5px;color:var(--mut);pointer-events:none}
+.f-busca .cp{padding-left:42px}
+#f-q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.atalho{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 14px;margin:-4px 0 10px}
+/* v1.4 — aguardando orçamento (o que falta orçar): valores médios, à parte dos orçamentos de verdade */
+.kpi.ka::before{background:var(--amber)}
+.kv.ad{color:var(--mut)}
+.ao-e.ad{color:var(--mut);font-weight:600}
+.nota-cx.al{background:var(--am-soft);border-left-color:var(--amber)}
+.mais.dois{flex-wrap:wrap;gap:0 14px}
+.ao-exp{margin:-4px 0 12px;font-size:13px;line-height:1.45}
+.ao-l{margin-top:12px}
+.ao{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.ao-c{min-width:0;display:grid;gap:3px}
+.ao-t{font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.ao-q{font-size:12.5px;color:var(--mut);line-height:1.4;overflow-wrap:anywhere}
+.ao-x{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:4px}
+.ao-x .chip{font-size:12.5px}
+.ao-o{font-size:13px;color:var(--mut);line-height:1.45;overflow-wrap:anywhere;margin-top:2px}
+.ao-v{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border-top:1px dashed var(--traco);padding-top:7px;min-width:0}
+.ao-v .kl{font-size:12.5px}
+.ao-e{font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;text-align:right}
+.ao-v small{flex-basis:100%;text-align:right;font-size:12px;color:var(--mut);line-height:1.35;overflow-wrap:anywhere}
+@media(min-width:560px){
+  .ao{grid-template-columns:minmax(0,1fr) minmax(120px,auto);gap:4px 18px;align-items:start}
+  .ao-v{display:grid;justify-items:end;align-content:start;gap:2px;border-top:0;padding-top:0;max-width:260px}
+  .ao-v .kl{display:none}
+  .ao-v small{flex-basis:auto}
+}
+.f-rot{display:block;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.06em;color:var(--mut);margin:0 0 2px 2px}
+.tot{position:sticky;top:var(--abas);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:12px -15px 10px;padding:9px 15px;background:var(--ink);color:#fff}
+.tot-q{font-size:13px;line-height:1.3}
+.tot-q .bt.lk{color:#fff;text-decoration:underline;font-size:13px;font-weight:600;margin:-10px 0 -10px 6px;padding:0 6px}
+.tot-q .bt.lk:focus-visible{outline-color:#fff}
+.tot-v{font-family:var(--fd);font-weight:900;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+.tot .rs{color:rgba(255,255,255,.78)}
+
+/* cronograma */
+.ets{list-style:none;display:grid;gap:10px}
+.et{border:1px solid var(--line);border-radius:12px;padding:13px;display:grid;gap:9px;min-width:0}
+.et-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.et-h h3{font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.et-d{font-size:12.5px;color:var(--mut);line-height:1.5}
+.et-q{display:flex;align-items:center;gap:10px;min-width:0}
+.et-rot{flex:0 0 76px;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.05em;color:var(--mut);line-height:1.1}
+.et-tr{position:relative;flex:1;min-width:0;height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);margin:0 2px}
+/* faixa do período previsto: no cinza de borda da paleta (3:1 sobre o trilho) e nunca mais estreita que 6 px, para a etapa curta não sumir */
+.et-fx{position:absolute;top:1px;bottom:1px;min-width:6px;border-radius:6px;background:var(--borda);overflow:hidden}
+.et-fx i{display:block;height:100%;background:var(--grad);border-radius:6px}
+.et-mk{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.et-mk.meta{background:var(--magenta)}.et-mk.lim{background:var(--red)}
+.et-p{display:flex;align-items:center;gap:10px}
+.et-p .prog{flex:1;margin:0}
+.et-p b{font-family:var(--fd);font-weight:900;font-size:19px;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* documentos (v1.3): índice das quatro seções, cartão por documento, aviso de validade no Painel */
+.ds-idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ds-i{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;min-height:72px;padding:10px 12px 10px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;overflow:hidden;transition:border-color .15s}
+.ds-i::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gradv)}
+.ds-i.vz::before{background:var(--traco)}
+.ds-i:hover{border-color:var(--borda)}
+.ds-i .kl{font-size:12.5px;line-height:1.2;padding-right:14px}
+.ds-i b{font-family:var(--fd);font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.ds-i.vz b{color:var(--mut)}
+.ds-i>.pt{position:absolute;top:11px;right:11px}
+.ds-sec{scroll-margin-top:calc(var(--abas) + 12px)}
+.dcs{list-style:none;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+/* seção sem documento: uma linha curta dentro do próprio bloco (a caixa tracejada somava ~600 px no celular antes de Contratos) */
+.ds-vz{font-size:13.5px;line-height:1.5;color:var(--mut);margin-top:-4px}
+/* cartão em coluna: no PC (grade de 2 colunas) o rodapé "Ver orçamento" vai para o fim do cartão e fica na mesma altura nos
+   cartões da mesma linha, com ou sem observação */
+.dc{border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.dc-abre{display:flex;flex:none;align-items:flex-start;gap:12px;width:100%;text-align:left;border:0;background:none;padding:13px 12px 12px;color:inherit;font:inherit}
+button.dc-abre{transition:background .15s}
+button.dc-abre:hover{background:var(--soft)}
+button.dc-abre:focus-visible{outline-offset:-3px}
+.dc-ic{flex:0 0 40px;height:50px;border-radius:8px;background:var(--mag-soft);color:var(--magenta);display:flex;align-items:center;justify-content:center}
+.dc-ic svg{width:24px;height:24px}
+.dc.esp .dc-ic{background:var(--soft);color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--traco)}
+.dc-c{flex:1;min-width:0;display:grid;gap:3px}
+.dc-k{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.05em;color:var(--magenta);line-height:1.3}
+.dc.esp .dc-k{color:var(--mut)}
+.dc-t{font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.dc-d{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.dc-s{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.dc-ver{flex:0 0 auto;align-self:center;width:32px;height:32px;border-radius:50%;background:var(--mag-soft);color:var(--magenta);display:inline-flex;align-items:center;justify-content:center}
+.dc-ver svg{width:18px;height:18px}
+.dc-obs{font-size:13px;line-height:1.45;color:var(--mut);padding:0 12px 12px 64px;margin-top:-4px;overflow-wrap:anywhere}
+/* celular estreito (menos de 390 px): sem o ícone, o texto do cartão ganha a largura (o tipo continua na linha rosa de cima) */
+@media(max-width:389px){.dc-ic{display:none}.dc-obs{padding-left:12px}}
+.dc-pe{display:flex;justify-content:flex-end;margin-top:auto;border-top:1px dashed var(--traco);padding:0 8px}
+.dc-pe .bt.lk{font-size:13.5px}
+.alerta{border-left:4px solid var(--amber);background:linear-gradient(90deg,var(--am-soft),#fff 75%)}
+.alerta.er{border-left-color:var(--red);background:linear-gradient(90deg,var(--rd-soft),#fff 75%)}
+/* aviso: o selo numa coluna à esquerda (alinhado em todas as linhas) e o título com a seção ao lado */
+.al-l{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:start}
+.al-l li{display:contents}
+.al-l .selo{justify-self:start}
+.al-l li>span:not(.selo){font-weight:600;font-size:14px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.al-l small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.al-l li>span.al-mais{grid-column:1/-1;font-weight:400;color:var(--mut)}
+.orc.realce{animation:realce 1.9s ease-out}
+@keyframes realce{0%,45%{box-shadow:0 0 0 3px var(--magenta)}100%{box-shadow:0 0 0 3px rgba(215,41,143,0)}}
+
+/* rodapé e aviso */
+.rod{max-width:1180px;margin:0 auto;padding:6px 16px calc(34px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6}
+.rod b{color:var(--ink);font-weight:600}
+.rod .rod-l{height:3px;width:74px;border-radius:3px;background:var(--grad);margin:0 auto 14px}
+.rod .sit .pt{margin-right:7px;vertical-align:1px}
+.rod .slogan{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.06em;color:var(--magenta);margin-top:12px}
+.aviso{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 18px 11px 14px;border-radius:999px;font-size:13.5px;line-height:1.3;display:flex;gap:10px;align-items:center;transition:opacity .3s,transform .3s;z-index:90;max-width:calc(100vw - 28px);box-shadow:0 10px 24px -10px rgba(21,36,43,.6)}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+.aviso::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--cyan);flex:0 0 auto}
+
+/* detalhe (folha) */
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(21,36,43,.58);display:flex;align-items:flex-end;justify-content:center;animation:some .18s both}
+@keyframes some{from{opacity:0}to{opacity:1}}
+.folha{position:relative;background:#fff;width:100%;max-width:660px;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:0 16px calc(22px + env(safe-area-inset-bottom));animation:folha .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folha{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.folha:focus{outline:none}
+.folha-top{position:sticky;top:0;z-index:2;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0 8px;margin-bottom:4px}
+.folha-top::before{content:'';position:absolute;left:50%;top:6px;width:44px;height:4px;margin-left:-22px;border-radius:4px;background:var(--traco)}
+.fx{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--traco);background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.fx:hover{border-color:var(--ink)}
+.fx svg{width:20px;height:20px}
+.folha h2{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.folha-v{font-family:var(--fd);font-weight:900;font-size:40px;line-height:1.05;color:var(--magenta);margin:6px 0 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ficha{display:grid;border-top:1px solid var(--line)}
+.ficha>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ficha dt{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.05em;color:var(--mut)}
+.ficha dd{overflow-wrap:anywhere;line-height:1.45}
+.ficha dd .pt{margin-right:7px}
+.notas{margin-top:18px}
+.notas>.t3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.notas>.t3 svg{width:20px;height:20px;color:var(--magenta)}
+.nt+.nt{margin-top:14px}
+.nt-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}
+.nt-t small{font-weight:400;color:var(--mut);font-size:12.5px;white-space:nowrap}
+.nt-k{display:block;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.05em;line-height:1.3;color:var(--magenta)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.thumb{position:relative;display:block;min-height:132px;aspect-ratio:3/4;border:1.5px solid var(--traco);border-radius:10px;overflow:hidden;background:var(--soft);padding:0}
+.thumb:hover{border-color:var(--magenta)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb .th-n{position:absolute;left:6px;bottom:6px;background:rgba(21,36,43,.82);color:#fff;font-size:11.5px;line-height:1;padding:4px 7px;border-radius:999px}
+.thumb .th-e{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--mut);padding:8px;text-align:center}
+.thumb.mais-p{display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:16px;text-transform:uppercase;color:var(--ink);padding:8px;text-align:center}
+
+/* visualizador de documentos */
+.visor{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;animation:some .18s both}
+.visor :focus-visible{outline-color:#fff}
+.vs-top{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--ink);border-bottom:3px solid transparent;border-image:var(--grad) 1}
+.vs-t{flex:1;min-width:0;line-height:1.25}
+.vs-t b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-t span{font-size:12.5px;color:rgba(255,255,255,.78)}
+.vs-s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-k:not(:empty)::after{content:' · '}
+.vb{width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;text-decoration:none}
+.vb:hover{background:rgba(255,255,255,.2)}
+.vb svg{width:22px;height:22px}
+.vb[aria-disabled="true"],.vb[disabled]{opacity:.35;pointer-events:none}
+.vs-palco{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.vs-palco img{cursor:zoom-in}
+.vs-palco.zoom img{cursor:grab}
+.vs-palco img{display:block;max-width:none;background:#fff;border-radius:3px;box-shadow:0 12px 40px rgba(0,0,0,.5);transform-origin:center;-webkit-user-drag:none;user-select:none}
+.vs-msg{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-size:14.5px;color:rgba(255,255,255,.85)}
+.vs-msg .bt{border-color:rgba(255,255,255,.4);background:transparent;color:#fff}
+/* setas de página: no PC ficam nas laterais da janela; no celular, em uma barra própria embaixo, fora da área do documento */
+.vs-pe{display:contents}
+.vs-pe-n{display:none}
+.vs-nav{position:absolute;top:50%;margin-top:-10px;width:48px;height:64px;border:0;border-radius:12px;background:rgba(21,36,43,.78);color:#fff;display:flex;align-items:center;justify-content:center;z-index:2}
+@media(hover:hover){.vs-nav:hover{background:var(--magenta)}}      /* só onde há mouse: no toque o destaque ficava preso na seta depois do último toque */
+.vs-nav svg{width:26px;height:26px}
+.vs-nav.ant{left:8px}.vs-nav.prox{right:8px}
+.vs-nav[disabled]{visibility:hidden}
+.vs-dica{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(21,36,43,.8);padding:6px 12px;border-radius:999px;font-size:12px;color:rgba(255,255,255,.85);white-space:nowrap;pointer-events:none;z-index:2;transition:opacity .4s;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+
+/* ───────── telas maiores ───────── */
+@media(min-width:560px){
+  .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr))}
+  .kpi{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "v" "s";gap:2px}
+  .kpi .kv{text-align:left}
+  .duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .duo-s{grid-template-columns:minmax(0,1fr)}
+  .duo-v{text-align:left;font-size:29px}
+  .duo-p{padding-left:0}
+  .duo-s.fim{text-align:right}
+  .duo-s.fim .duo-n{justify-content:flex-end}
+  .duo-s.fim .duo-v{text-align:right}
+  .thumbs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+}
+@media(max-width:759px){
+  /* título em até três linhas: com os quatro botões ao lado sobram 138 px em um celular de 360 px, e um título como
+     "Comprovante de transferência — dd/mm/aaaa" só cabe inteiro (com a data) na terceira linha */
+  .vs-t b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}
+  .vs-s{white-space:normal}
+  .vs-k{display:block}
+  .vs-k:not(:empty)::after{content:none}
+  /* v1.3 — título que não cabe nas três linhas ao lado dos botões (os da aba Documentos são compridos): ganha a largura toda,
+     numa linha abaixo dos botões, em vez de ser cortado; título curto continua ao lado dos botões (abreVisor, cabeTitulo) */
+  .visor.tit-longo .vs-top{flex-wrap:wrap;row-gap:6px}
+  .visor.tit-longo .vs-t{order:2;flex-basis:100%;padding-right:4px}
+  .visor.tit-longo .vs-t b{-webkit-line-clamp:4}
+  .visor.tit-longo .vs-top>[data-a="menos"]{margin-left:auto}
+  /* no celular a página aparece na barra das setas; aqui em cima fica só para o leitor de tela */
+  .vs-pg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .vs-pe{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid rgba(255,255,255,.16)}
+  .vs-pe-n{display:block;font-size:13.5px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+  .vs-nav{position:static;margin:0;width:64px;height:48px;background:rgba(255,255,255,.1)}
+  .vs-nav[disabled]{visibility:visible;opacity:.3}
+  .tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tb,.tb tbody{display:block}
+  .tb tr{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .tb td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border:0;text-align:right}
+  .tb td::before{content:attr(data-l);font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:var(--mut);text-align:left;flex:0 0 auto}
+  .tb td.c-desc{order:-1;display:block;text-align:left;font-weight:600;padding-bottom:6px;min-width:0}
+  .tb td.c-desc::before{display:none}
+  .tb td small{text-align:inherit;font-weight:400}
+  .tb td.vz{display:none}
+  .tb tr.soma{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;background:var(--soft);border-color:var(--ink);margin-bottom:0}
+  .tb tr.soma td{border:0;background:none;display:block}
+  .tb tr.soma td::before{display:none}
+  .tb tr.soma td.vz{display:none}
+  .tb tr.soma td:first-child{text-align:left}
+  .tb tr.soma:not(.fim-s){border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:5px}
+  .tb tr.soma.meio-s,.tb tr.soma.fim-s{border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:5px}
+  .tb tr.soma.fim-s td{border-top:0}
+  .tb .bt{width:auto}
+}
+@media(min-width:760px){
+  body{font-size:15.5px}
+  :root{--abas:56px}
+  .cab-in{grid-template-columns:auto minmax(0,1fr) auto;gap:22px;padding:18px 24px 16px}
+  .cab-logo{height:52px}
+  .cab-t{grid-column:auto;grid-row:1;grid-column-start:2;border-left:2px solid var(--line);padding-left:22px}
+  .tipo{font-size:31px}
+  .abas-in{display:flex;padding:0 14px}
+  .aba{flex:0 0 auto;padding:0 20px;font-size:16.5px}
+  .aba[aria-selected="true"]::after{left:10px;right:10px}
+  .conteudo{padding:20px 24px 36px}
+  .painel{gap:16px}
+  .cx{padding:20px}
+  .t{font-size:22px}
+  .modal{align-items:center;padding:24px}
+  .folha{border-radius:16px;max-height:88vh;padding:0 24px 26px}
+  .folha-top::before{display:none}
+  .socs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .orcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .orc>.bt{width:auto}
+  .f-larga{grid-column:auto}
+  .tot{margin:14px -20px 12px;padding:10px 20px}
+  .et{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:8px 22px;align-items:center}      /* 340 px: o nome da etapa ao lado do selo "Datas a confirmar" */
+  .et-h,.et-d{grid-column:1}
+  .et-q,.et-p{grid-column:2}
+  .et-q{grid-row:1}.et-p{grid-row:2}
+  .ds-idx{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .dcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* v1.5 — previsão geral: as três partes em colunas, debaixo da barra (os dois números ficam empilhados, no tamanho grande,
+     até 979px; lado a lado só a partir de 980px, quando o bloco vira faixa na largura toda) */
+  .pg-l{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 18px;margin-top:4px}
+  .pg-l>div{display:grid;align-content:start;justify-content:stretch;gap:4px;padding:2px 0 2px 16px;border-bottom:0;border-left:1px dashed var(--traco)}
+  .pg-l>div:first-child{border-left:0;padding-left:0}
+  .pg-l dd{text-align:left;font-family:var(--fd);font-weight:900;font-size:24px;line-height:1.1;padding-left:21px}
+  .pg-l dd.ad{font-weight:800}
+}
+@media(min-width:980px){
+  /* v1.5 — a previsão geral da obra (p) é uma faixa na largura toda, logo abaixo da primeira linha (investido + prazo) */
+  #p-painel{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"a a a a a a a d d d d d" "p p p p p p p p p p p p" "b b b b b b b c c c c c" "f f f f f f f e e e e e" "g g g g g g g g g g g g"}
+  /* v1.3 — com alvará ou licença vencido ou perto de vencer, o aviso ocupa a primeira linha inteira */
+  #p-painel.com-alerta{grid-template-areas:"z z z z z z z z z z z z" "a a a a a a a d d d d d" "p p p p p p p p p p p p" "b b b b b b b c c c c c" "f f f f f f f e e e e e" "g g g g g g g g g g g g"}
+  .pg-n{grid-template-columns:repeat(2,max-content)}
+  .pg-v,.pg-o .pg-v{font-size:clamp(42px,4.4vw,54px)}
+  .ar-a{grid-area:a}.ar-b{grid-area:b}.ar-c{grid-area:c}.ar-d{grid-area:d}.ar-e{grid-area:e}.ar-f{grid-area:f}.ar-g{grid-area:g}.ar-z{grid-area:z}.ar-p{grid-area:p}
+  #p-painel>.cx{display:flex;flex-direction:column}
+  #p-painel>.cx>.vazio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #p-painel>.cx>.mais{margin-top:auto;padding-top:10px}
+  #p-painel>.hero>.g2{margin-top:auto}
+  .lst.tab{gap:0;border:1px solid var(--line);border-radius:0 0 10px 10px;overflow:hidden}
+  .lst.tab li+li .g{border-top:1px solid var(--line)}
+  .lst.tab .g{border:0;border-radius:0;padding:9px 14px}
+  .lst.tab .g:hover{background:var(--soft);box-shadow:none}
+  .lst.tab .g-in,.lst-h{display:grid;grid-template-columns:104px minmax(0,1fr) 158px 134px 140px 132px;gap:12px;align-items:center}
+  #p-gastos .cx>.lst-h{position:sticky;top:calc(var(--abas) + var(--toth,45px));z-index:4}
+  .lst.tab .g-x{display:contents}
+  .lst.tab .g-t{grid-column:auto}
+  .lst.tab .g-v{order:9}
+  .lst.tab .chip{font-size:13px;color:var(--ink)}
+  .lst-h{background:var(--ink);color:#fff;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.04em;padding:8px 14px;border-radius:10px 10px 0 0}
+  .lst-h span:last-child{text-align:right}
+  .prz .dias{font-size:58px}
+}
+@media(min-width:1200px){
+  /* os quatro seletores em uma linha e a busca na linha de cima: tudo em uma linha só cortava "Sem comprovante" e o texto da busca */
+  .filtros{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,.8fr);align-items:end}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D7298F"/><stop offset="1" stop-color="#00B9CD"/></linearGradient></defs></svg>
+
+<!-- 0. Acesso -->
+<main id="acesso" class="acesso">
+  <div class="ac-cx">
+    <img class="ac-logo" src="assets/logo-accelerato-gowash.png" alt="Accelerato GoWash" width="848" height="258">
+    <h1>Painel da obra <span>São José dos Campos</span></h1>
+    <p class="ac-sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>Acesso dos sócios</p>
+    <div id="ac-abrindo" class="ac-abrindo" hidden><span class="gira esc"></span><span>Abrindo o painel…</span></div>
+    <form id="ac-form" class="ac-form" novalidate autocomplete="on" hidden>
+      <div id="ac-info" class="ac-info" hidden></div>
+      <!-- campo de usuário fixo e escondido: o gerenciador de senhas do navegador guarda a senha com um nome ("painel") -->
+      <input type="text" name="usuario" autocomplete="username" value="painel" hidden>
+      <label class="rot" for="ac-senha">Senha de acesso</label>
+      <div class="ac-campo">
+        <input id="ac-senha" class="cp" type="password" name="senha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="ac-erro" required>
+        <button type="button" id="ac-ver" class="ac-ver" aria-pressed="false">Mostrar</button>
+      </div>
+      <label class="ac-lembra"><input type="checkbox" id="ac-lembrar"><span>Lembrar neste aparelho</span></label>
+      <div id="ac-erro" class="ac-erro" role="alert" hidden></div>
+      <button type="submit" id="ac-entrar" class="bt pri">Entrar</button>
+    </form>
+    <div id="ac-bloq" class="ac-erro" role="alert" hidden>Este navegador não consegue abrir o painel com segurança neste endereço. Use o link oficial (que começa com https) em um navegador atualizado.</div>
+    <noscript><div class="ac-erro">Esta página precisa do JavaScript ativado para abrir os dados com segurança.</div></noscript>
+    <p class="ac-pe">Página reservada. Os dados só são abertos neste aparelho, depois da senha.</p>
+  </div>
+</main>
+
+<!-- Painel (preenchido só depois de abrir os dados) -->
+<div id="app" hidden>
+  <header class="cab">
+    <div class="cab-in">
+      <img class="cab-logo" src="assets/logo-accelerato-gowash.png" alt="Accelerato GoWash" width="848" height="258">
+      <button type="button" id="bt-sair" class="bt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5H7.5A1.5 1.5 0 006 6.5v11A1.5 1.5 0 007.5 19H14M11 12h9M17 8.5l3.5 3.5-3.5 3.5"/></svg>Sair</button>
+      <div class="cab-t">
+        <div class="co">Painel da obra</div>
+        <div class="tipo" id="cab-sub"></div>
+        <div class="un" id="cab-tit"></div>
+        <div class="cab-atu" id="cab-atu"></div>
+      </div>
+    </div>
+  </header>
+  <nav class="abas" aria-label="Seções do painel">
+    <div class="abas-in" role="tablist">
+      <button type="button" class="aba" role="tab" id="aba-painel" data-aba="painel" aria-controls="p-painel" aria-selected="true">Painel</button>
+      <button type="button" class="aba" role="tab" id="aba-aportes" data-aba="aportes" aria-controls="p-aportes" aria-selected="false" tabindex="-1">Aportes</button>
+      <button type="button" class="aba" role="tab" id="aba-gastos" data-aba="gastos" aria-controls="p-gastos" aria-selected="false" tabindex="-1">Gastos e previsão</button>
+      <button type="button" class="aba" role="tab" id="aba-cronograma" data-aba="cronograma" aria-controls="p-cronograma" aria-selected="false" tabindex="-1">Cronograma</button>
+      <button type="button" class="aba" role="tab" id="aba-documentos" data-aba="documentos" aria-controls="p-documentos" aria-selected="false" tabindex="-1">Documentos</button>
+    </div>
+  </nav>
+  <main class="conteudo">
+    <div id="p-painel" class="painel" role="tabpanel" aria-labelledby="aba-painel" tabindex="-1"></div>
+    <div id="p-aportes" class="painel" role="tabpanel" aria-labelledby="aba-aportes" tabindex="-1" hidden></div>
+    <div id="p-gastos" class="painel" role="tabpanel" aria-labelledby="aba-gastos" tabindex="-1" hidden></div>
+    <div id="p-cronograma" class="painel" role="tabpanel" aria-labelledby="aba-cronograma" tabindex="-1" hidden></div>
+    <div id="p-documentos" class="painel" role="tabpanel" aria-labelledby="aba-documentos" tabindex="-1" hidden></div>
+  </main>
+  <footer class="rod" id="rod"></footer>
+</div>
+<div id="modais"></div>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ════════════════ utilidades ════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const INTERVALO = 5 * 60 * 1000;            // rebusca dos dados enquanto a página está aberta
+const ESPERA_REDE = 25 * 1000;
+const ITER_PADRAO = 600 * 1000;
+const CHAVE_GUARDADA = 'obra-sjc.acesso';   // nome usado pelas versões anteriores em localStorage (só para apagar o que ficou)
+const BANCO = 'obra-sjc', LOJA = 'acesso';
+const VALIDADE = 30 * 864e5;                // "lembrar neste aparelho" vale 30 dias; depois a senha é pedida de novo
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const MESES_C = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const DIA = 864e5;
+/* tipo de cada anexo (campo "tipo" calculado no build): o rótulo que a tela mostra, a forma curta e o texto do botão */
+const TIPO_DOC = { nota: 'Nota fiscal', comprovante: 'Comprovante de pagamento', contrato: 'Contrato ou proposta', outro: 'Documento' };
+const TIPO_CURTO = { nota: 'Nota fiscal', comprovante: 'Comprovante', contrato: 'Contrato', outro: 'Documento' };
+const VER_DOC = { nota: 'Ver a nota fiscal', comprovante: 'Ver o comprovante', contrato: 'Ver o contrato ou proposta', outro: 'Ver o documento' };
+const FICHA = Math.random().toString(36).slice(2);
+/* v1.3 — aba Documentos: as quatro seções, na ordem da tela — id, título e tipo padrão do anexo iguais aos do build
+   (SECOES_DOCUMENTOS, em build/publica.py; o teste 15 compara) — e o texto da seção vazia */
+const SECOES_DOC = [
+  ['empresa', 'Documentos da empresa', 'outro', 'Os documentos de registro da empresa entram aqui assim que forem enviados.'],
+  ['obra', 'Documentos da obra (projetos)', 'outro', 'Os projetos e os demais documentos técnicos da obra entram aqui.'],
+  ['alvaras', 'Alvarás e licenças', 'outro', 'Cada alvará ou licença entra aqui com a data de validade, e o painel avisa quando estiver perto de vencer.'],
+  ['contratos', 'Contratos', 'contrato', 'Os contratos e as propostas dos fornecedores entram aqui.']
+];
+const SECAO_DOC = Object.create(null);
+SECOES_DOC.forEach(s => { SECAO_DOC[s[0]] = { titulo: s[1], tipo: s[2], vazio: s[3] }; });
+const DIAS_AVISO_VALIDADE = 30;      // alvará ou licença a 30 dias ou menos do vencimento: selo âmbar e aviso no Painel
+
+const IC = {
+  lupa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  ant: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
+  prox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>',
+  menos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h13"/></svg>',
+  fora: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5H19v5.5M19 5l-8 8M10 6.5H6.5A1.5 1.5 0 005 8v9.5A1.5 1.5 0 006.5 19H16a1.5 1.5 0 001.5-1.5V14"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3.5h6l4.5 4.5v11a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 016 19V5a1.5 1.5 0 011.5-1.5z"/><path d="M13.5 3.5V8H18M9 12.5h6M9 16h6"/></svg>',
+  seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5"/></svg>',
+  pasta: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 8.5h20l10 10V39a2.5 2.5 0 01-2.5 2.5h-27A2.5 2.5 0 017 39V11a2.5 2.5 0 012-2.5z"/><path d="M29 8.5v10h10M15 26h18M15 33h12"/></svg>',
+  agenda: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19h34M16 6v8M32 6v8M15 27h8M15 34h14M30 27h3"/></svg>',
+  relogio: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="16"/><path d="M24 15v10l7 5M18 5h12"/></svg>'
+};
+
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* observação (texto livre dos dados): além do escape, "R$" não se separa do número na quebra de linha — só na exibição */
+const escObs = v => esc(v).replace(/R\$ (?=\d)/g, 'R$$\u00a0');
+const lista = v => Array.isArray(v) ? v : [];
+const txt = v => (typeof v === 'string' ? v : v == null ? '' : String(v)).trim();
+const inteiro = v => { const n = Math.round(Number(v)); return Number.isFinite(n) ? n : 0; };
+const pl = (n, um, varios) => (n === 1 ? um : varios);
+const maiuscula = s => { s = txt(s); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; };
+const norm = s => txt(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const larg = v => { const n = Number(v); return (Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0).toFixed(2); };
+
+/* dinheiro: sempre em centavos inteiros (nada de ponto flutuante nas somas) */
+function cent(v) {
+  const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(txt(v));
+  if (!m) return 0;
+  const n = parseInt(m[2], 10) * 100 + parseInt((m[3] || '0').padEnd(2, '0'), 10);
+  return m[1] ? -n : n;
+}
+function numBR(c) {       // centavos (valor absoluto) → texto com ponto de milhar e vírgula decimal
+  const a = Math.abs(c), i = Math.floor(a / 100), d = String(a % 100).padStart(2, '0');
+  return String(i).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + d;
+}
+const brlC = c => (c < 0 ? '\u2212' : '') + 'R$\u00a0' + numBR(Math.abs(c));
+const brl = v => brlC(cent(v));
+const brlGC = c => (c < 0 ? '\u2212' : '') + '<span class="rs">R$\u00a0</span>' + numBR(Math.abs(c));
+const brlG = v => brlGC(cent(v));
+const pct = v => { const n = Number(v); return (Number.isFinite(n) ? n.toFixed(2) : '0.00').replace('.', ',') + '%'; };
+
+/* datas: sem fuso (os dados trazem AAAA-MM-DD) */
+const RE_ISO = /^(\d{4})-(\d{2})-(\d{2})/;
+function dataBR(iso) { const m = RE_ISO.exec(txt(iso)); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function diaN(iso) { const m = RE_ISO.exec(txt(iso)); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DIA) : null; }
+function hojeN() { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DIA); }
+function mesAno(iso) { const m = RE_ISO.exec(txt(iso)); return m ? MESES[+m[2] - 1] + '/' + m[1] : ''; }
+function quando(x) { return x && x.data ? dataBR(x.data) : (x && txt(x.rotulo_data) ? maiuscula(x.rotulo_data) : 'Sem data'); }
+function geradoEm(s) {       // o momento da atualização, mostrado no horário do aparelho de quem está vendo
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::\d{2})?(?:\.\d+)?(Z|[+-]\d{2}:\d{2})?/.exec(txt(s));
+  if (!m) return null;
+  const d = m[6] ? new Date(txt(s)) : null, z = n => String(n).padStart(2, '0');
+  if (d && !isNaN(d.getTime())) return { data: z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear(), hora: z(d.getHours()) + ':' + z(d.getMinutes()) };
+  return { data: m[3] + '/' + m[2] + '/' + m[1], hora: m[4] + ':' + m[5] };
+}
+
+function erro(tipo) { const e = new Error(tipo); e.tipo = tipo; return e; }
+
+/* ════════════════ criptografia (WebCrypto) ════════════════
+   arquivo = salt(16) | nonce(12) | AES-256-GCM(texto + tag) · chave = PBKDF2-HMAC-SHA256(senha, salt, iterações de k.json) */
+const b64 = {
+  de(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; },
+  para(u) { let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+};
+/* a chave nasce NÃO extraível: nem esta página nem outra do mesmo endereço consegue ler ou copiar os bytes dela */
+async function derivaChave(senha, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+}
+async function abre(chave, bytes) {
+  if (!bytes || bytes.length < 16 + 12 + 16) throw erro('formato');
+  try {
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.subarray(16, 28) }, chave, bytes.subarray(28)));
+  } catch (e) { throw erro('senha'); }
+}
+async function abrePayload(chave, bytes) {
+  const claro = await abre(chave, bytes);
+  let p;
+  try { p = JSON.parse(new TextDecoder('utf-8').decode(claro)); } catch (e) { throw erro('formato'); }
+  if (!p || typeof p !== 'object' || Array.isArray(p)) throw erro('formato');
+  return p;
+}
+async function baixaUmaVez(caminho, fresco) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const t = ctl ? setTimeout(() => ctl.abort(), ESPERA_REDE) : 0;
+  try {
+    let r;
+    try {
+      r = await fetch(fresco ? caminho + '?t=' + Date.now().toString(36) : caminho,
+        { cache: fresco ? 'no-store' : 'default', credentials: 'omit', signal: ctl ? ctl.signal : undefined });
+    } catch (e) { const x = erro('rede'); x.esgotou = !!(ctl && ctl.signal.aborted); throw x; }
+    if (!r.ok) throw erro(r.status === 404 ? 'ausente' : 'rede');
+    try { return new Uint8Array(await r.arrayBuffer()); } catch (e) { throw erro('rede'); }
+  } finally { clearTimeout(t); }
+}
+/* queda passageira de conexão (visto no GitHub Pages em 30/11/2026: "connection reset" na 1ª busca): tenta de novo sozinho, 2 vezes,
+   antes de mostrar "Não foi possível carregar os dados"; arquivo ausente (404) ou tempo esgotado não repetem */
+async function baixa(caminho, fresco) {
+  for (let tentativa = 1; ; tentativa++) {
+    try { return await baixaUmaVez(caminho, fresco); } catch (e) {
+      if (!e || e.tipo !== 'rede' || e.esgotou || tentativa >= 3) throw e;
+      await new Promise(ok => setTimeout(ok, tentativa * 700));
+    }
+  }
+}
+async function iteracoes() {
+  try {
+    const k = JSON.parse(new TextDecoder().decode(await baixa('k.json', true)));
+    const n = Number(k && k.iter);
+    return Number.isInteger(n) && n >= 100 * 1000 && n <= 5000 * 1000 ? n : ITER_PADRAO;
+  } catch (e) { return ITER_PADRAO; }
+}
+function iguais(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+/* "lembrar neste aparelho": guarda a CHAVE derivada (nunca a senha) como objeto não extraível no IndexedDB, com validade.
+   Nada de bytes de chave em localStorage: lá qualquer página do mesmo endereço leria e copiaria a chave para sempre.
+   Funciona mesmo com o armazenamento bloqueado (aí só não lembra). */
+const guarda = {
+  banco() {
+    return new Promise((ok, falha) => {
+      let r;
+      const t = setTimeout(() => falha(new Error('tempo')), 2500);
+      try { r = indexedDB.open(BANCO, 1); } catch (e) { clearTimeout(t); falha(e); return; }
+      r.onupgradeneeded = () => { try { r.result.createObjectStore(LOJA); } catch (e) { /* já existe */ } };
+      r.onsuccess = () => { clearTimeout(t); ok(r.result); };
+      r.onerror = r.onblocked = () => { clearTimeout(t); falha(r.error || new Error('bloqueado')); };
+    });
+  },
+  async usa(modo, fn) {
+    const db = await this.banco();
+    try {
+      return await new Promise((ok, falha) => {
+        const tx = db.transaction(LOJA, modo), r = fn(tx.objectStore(LOJA));
+        tx.oncomplete = () => ok(r.result);
+        tx.onerror = tx.onabort = () => falha(tx.error || r.error || new Error('armazenamento'));
+      });
+    } finally { db.close(); }
+  },
+  antigo() { try { localStorage.removeItem(CHAVE_GUARDADA); } catch (e) { /* sem armazenamento: nada a apagar */ } },   // versões anteriores
+  async le() {         // → {s, k, ate} válido · {vencido:true} · null
+    this.antigo();
+    try {
+      const o = await this.usa('readonly', s => s.get('chave'));
+      if (!o) return null;
+      const boa = typeof o.s === 'string' && typeof o.ate === 'number' && o.k && typeof o.k === 'object' && o.k.type === 'secret' && o.k.extractable === false;
+      if (boa && Date.now() <= o.ate) return o;
+      await this.apaga();
+      return boa ? { vencido: true } : null;
+    } catch (e) { return null; }
+  },
+  async grava(s, k) { try { await this.usa('readwrite', st => st.put({ s: s, k: k, ate: Date.now() + VALIDADE }, 'chave')); return true; } catch (e) { return false; } },
+  async apaga() { this.antigo(); try { await this.usa('readwrite', st => st.delete('chave')); } catch (e) { /* sem armazenamento: nada a apagar */ } }
+};
+
+/* ════════════════ estado ════════════════ */
+const S = {
+  chave: null, salt: '', bytes: null, p: null, aba: 'painel',
+  f: { q: '', cat: '', pag: '', nota: '', ord: 'recentes' },
+  socio: {}, gasto: {}, orc: {}, anexo: {},
+  urls: new Map(), pend: null, timer: 0, ocupado: false, ultimaBusca: 0, situacao: 'ok', horaBusca: ''
+};
+const R = () => S.p.resumo;
+const nomeSocio = id => (S.socio[id] ? S.socio[id].nome : (txt(id) || 'Sócio'));
+function pagador(pp) {
+  if (S.socio[pp]) return { nome: S.socio[pp].nome, cls: 'p' + Math.min(S.socio[pp].idx, 2) };
+  if (pp === 'obra') return { nome: 'Conta da obra', cls: 'po' };
+  if (pp === 'aportes_iniciais') return { nome: 'Aportes iniciais dos sócios', cls: 'pi' };
+  return { nome: txt(pp) || 'Não informado', cls: '' };
+}
+const ponto = cls => '<i class="pt ' + cls + '"></i>';
+
+/* deixa o payload em forma segura para desenhar (sem orçamentos, sem etapas, campos faltando…) */
+function arruma(p) {
+  p.config = p.config && typeof p.config === 'object' ? p.config : {};
+  p.config.socios = lista(p.config.socios).filter(s => s && typeof s === 'object');
+  p.resumo = p.resumo && typeof p.resumo === 'object' ? p.resumo : {};
+  const r = p.resumo;
+  r.por_socio = r.por_socio && typeof r.por_socio === 'object' ? r.por_socio : {};
+  r.por_orcamento = r.por_orcamento && typeof r.por_orcamento === 'object' ? r.por_orcamento : {};
+  r.proximos_pagamentos = lista(r.proximos_pagamentos);
+  r.por_categoria = lista(r.por_categoria);
+  r.prazo = r.prazo && typeof r.prazo === 'object' ? r.prazo : {};
+  p.aportes = lista(p.aportes).filter(x => x && typeof x === 'object');
+  p.gastos = lista(p.gastos).filter(x => x && typeof x === 'object');
+  p.orcamentos = lista(p.orcamentos).filter(x => x && typeof x === 'object');
+  p.cronograma = p.cronograma && typeof p.cronograma === 'object' ? p.cronograma : {};
+  p.cronograma.etapas = lista(p.cronograma.etapas).filter(x => x && typeof x === 'object');
+  // v1.3 — documentos: dado de versão anterior não traz a lista (a aba mostra as quatro seções vazias); seção que esta página
+  // não conhece fica de fora
+  p.documentos = lista(p.documentos).filter(x => x && typeof x === 'object' && SECAO_DOC[x.secao]);
+  // v1.4 — o que falta orçar: dado de versão anterior não traz a lista → [] e nada novo aparece
+  p.a_orcar = lista(p.a_orcar).filter(x => x && typeof x === 'object');
+  return p;
+}
+const RE_PAG = /^n\/[0-9a-f]{16}\.enc$/;
+function documento(v, tipoPadrao, tituloPadrao) {      // anexo de gasto, de aporte ou de orçamento → {titulo, tipo, rotulo, paginas, mime}
+  if (!v || typeof v !== 'object') return null;
+  const paginas = lista(v.paginas).filter(c => typeof c === 'string' && RE_PAG.test(c));
+  if (!paginas.length) return null;
+  const tipo = typeof v.tipo === 'string' && Object.prototype.hasOwnProperty.call(TIPO_DOC, v.tipo) ? v.tipo : tipoPadrao;
+  const titulo = txt(v.titulo) || (tipo === tipoPadrao && tituloPadrao ? tituloPadrao : TIPO_DOC[tipo]);
+  // rotulo: o tipo do documento por extenso; fica vazio quando o título já diz a mesma coisa (para não repetir na tela)
+  return { titulo: titulo, tipo: tipo, rotulo: norm(titulo) === norm(TIPO_DOC[tipo]) ? '' : TIPO_DOC[tipo], paginas: paginas,
+    mime: /^image\/(jpeg|png|webp)$/.test(v.mime) ? v.mime : 'image/jpeg' };
+}
+function contaDocs() {      // gastos da obra com e sem documento (nota fiscal ou comprovante) — números prontos do build
+  const r = R(), n = (novo, antigo) => inteiro(r[novo] != null ? r[novo] : r[antigo]);
+  let apl = n('qtd_gastos_doc_aplicavel', 'qtd_gastos_nota_aplicavel'), sem = n('qtd_gastos_sem_documento', 'qtd_gastos_nota_pendente'), semC = 0, cats = [];
+  // v1.2 — despesa sem comprovante (não terá documento): sai de "faltam". apl = precisam de documento; sem = pendentes.
+  // Dado publicado por versão anterior não traz esses campos: vale a conta de antes (todo gasto sem anexo é pendente).
+  if (r.qtd_gastos_doc_exigido != null && r.qtd_gastos_doc_pendente != null) {
+    apl = inteiro(r.qtd_gastos_doc_exigido); sem = inteiro(r.qtd_gastos_doc_pendente);
+    semC = inteiro(r.qtd_gastos_sem_comprovante); cats = lista(r.sem_comprovante_por_categoria).filter(c => c && txt(c.categoria));
+  }
+  return { apl: apl, sem: sem, com: Math.max(0, apl - sem), semC: semC, cats: cats };
+}
+function semComprovanteTexto(d) {      // "N despesas de (categoria) sem comprovante" — a categoria vem dos dados, quando é uma só
+  if (!d.semC) return '';
+  const c = d.cats.length === 1 ? txt(d.cats[0].categoria) : '';
+  // o resultado entra como HTML (subtítulo do bloco): o nome da categoria vem dos dados e passa por esc(), como em todo o resto da página
+  return d.semC + ' ' + pl(d.semC, 'despesa', 'despesas') + (c ? ' de ' + esc(c.charAt(0).toLowerCase() + c.slice(1)) : '') + ' sem comprovante';
+}
+function aplica(p) {
+  S.p = arruma(p);
+  S.socio = Object.create(null); S.gasto = Object.create(null); S.orc = Object.create(null); S.anexo = Object.create(null);
+  S.p.config.socios.forEach((s, i) => { S.socio[s.id] = { id: s.id, nome: txt(s.nome) || 'Sócio ' + (i + 1), detalhe: txt(s.detalhe), idx: i }; });
+  S.p.orcamentos.forEach(o => { S.orc[o.id] = o; const d = documento(o.arquivo, 'contrato', 'Orçamento / contrato'); if (d) S.anexo['o:' + o.id] = d; });
+  S.p.aportes.forEach(a => { const d = documento(a.comprovante, 'comprovante', 'Comprovante do aporte'); if (d) S.anexo['a:' + a.id] = d; });
+  // v1.3 — documento da aba Documentos que tem páginas (sem páginas = "Aguardando documento", sem visualizador)
+  S.p.documentos.forEach(x => { const d = documento(x, SECAO_DOC[x.secao].tipo, ''); if (d) S.anexo['d:' + x.id] = d; });
+  S.p.gastos.forEach(g => {
+    S.gasto[g.id] = g;
+    g._docs = lista(g.notas).map(n => documento(n, 'nota', '')).filter(Boolean);
+    g._c = cent(g.valor);
+    g._n = diaN(g.data);
+    g._semNota = g.pago_por === 'aportes_iniciais' && !g._docs.length;     // a máquina (aporte inicial em bem): documento não se aplica
+    // despesa que não terá documento (campo "sem_documento" = o motivo): selo "Sem comprovante"; fica fora dos pendentes
+    g._motivo = !g._docs.length && !g._semNota ? txt(g.sem_documento) : '';
+    // na LISTA o motivo só aparece quando diz mais do que o selo: um motivo que já traz as palavras "sem comprovante", debaixo
+    // de cada linha, repetia o selo "Sem comprovante" que vem logo depois (o motivo inteiro continua no detalhe e vale na busca)
+    g._motivoLista = g._motivo && norm(g._motivo).indexOf('sem comprovante') < 0 ? g._motivo : '';
+    // texto da busca: só o que aparece na linha (a observação e o código interno ficam de fora — citam datas que não são a do gasto)
+    g._h = norm([g.descricao, g.fornecedor, g._motivo, g.categoria, pagador(g.pago_por).nome, quando(g), numBR(g._c), numBR(g._c).replace(/\./g, '')].join(' '));
+  });
+  desenha();
+}
+
+/* ════════════════ desenho ════════════════ */
+function desenha() {
+  const p = S.p, g = geradoEm(p.gerado_em);
+  $('#cab-sub').textContent = txt(p.config.titulo) || 'São José dos Campos';
+  $('#cab-tit').textContent = txt(p.config.subtitulo);
+  $('#cab-atu').textContent = g ? 'Atualizado em ' + g.data + ' às ' + g.hora : '';
+  const alerta = blocoValidade();
+  $('#p-painel').innerHTML = alerta + abaPainel();
+  $('#p-painel').classList.toggle('com-alerta', !!alerta);
+  $('#p-aportes').innerHTML = abaAportes();
+  $('#p-gastos').innerHTML = abaGastos();
+  $('#p-cronograma').innerHTML = abaCronograma();
+  $('#p-documentos').innerHTML = abaDocumentos();
+  ligaFiltros();
+  listaGastos();
+  rodape();
+}
+function bloco(area, i, titulo, sub, corpo, extra, id) {
+  return '<section' + (id ? ' id="' + esc(id) + '"' : '') + ' class="cx ' + (area ? 'ar-' + area : '') + (extra ? ' ' + extra : '') + '" style="--i:' + i + '"><div class="cx-h"><h2 class="t">' + esc(titulo) + '</h2>' +
+    (sub ? '<p class="cx-s">' + sub + '</p>' : '') + '</div>' + corpo + '</section>';
+}
+function vazio(icone, titulo, texto, min) {
+  return '<div class="vazio' + (min ? ' min' : '') + '">' + (icone ? IC[icone] : '') + '<b>' + esc(titulo) + '</b>' + esc(texto) + '</div>';
+}
+
+/* ── frase do equilíbrio entre sócios (só a diferença e quanto falta para igualar) ── */
+function equilibrio() {
+  const r = R(), dif = cent(r.diferenca);
+  if (!r.socio_a_frente || dif === 0) {
+    return '<div class="equi ok"><b>Aportes igualados</b><p>Os sócios aportaram o mesmo valor até agora.</p></div>';
+  }
+  const A = esc(nomeSocio(r.socio_a_frente)), B = esc(nomeSocio(r.socio_atras));
+  return '<div class="equi"><b>' + A + ' está <span class="num">' + brl(r.diferenca) + '</span> <span class="num">à frente</span></b>' +
+    '<p>Faltam <span class="num">' + brl(r.para_igualar) + '</span> para ' + B + ' igualar os aportes.</p></div>';
+}
+const ehMouse = () => !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
+/* ── frase de abertura do Painel: o essencial em uma leitura (tudo vem do resumo calculado no build) ── */
+function fraseResumo() {
+  const r = R(), ss = sociosDoResumo(), partes = [];
+  if (cent(r.gasto_maquina) > 0 && cent(r.gasto_obra) > 0) {
+    partes.push('Máquina <span class="num">' + brl(r.gasto_maquina) + '</span> + obra <span class="num">' + brl(r.gasto_obra) + '</span>.');
+  }
+  if (ss.length) {
+    let ap = ss.map(s => esc(s.nome) + ' aportou <span class="num">' + brl(s.aporte_total) + '</span>').join(ss.length === 2 ? ' e ' : '; ');
+    if (r.socio_a_frente && cent(r.diferenca) !== 0) ap += ': ' + esc(nomeSocio(r.socio_a_frente)) + ' está <span class="num">' + brl(r.diferenca) + '</span> à frente.';
+    else ap += ': aportes igualados.';
+    partes.push(ap);
+  }
+  const z = r.prazo, f = faltam(diaN(z.meta), hojeN());
+  if (f.n != null) {
+    partes.push(f.venc ? 'A meta de ' + esc(mesAno(z.meta)) + ' venceu há <b>' + f.n + ' ' + pl(f.n, 'dia', 'dias') + '</b>.'
+      : f.n === 0 ? 'A meta de ' + esc(mesAno(z.meta)) + ' é <b>hoje</b>.'
+      : pl(f.n, 'Falta', 'Faltam') + ' <b>' + f.n + ' ' + pl(f.n, 'dia', 'dias') + '</b> para a meta de ' + esc(mesAno(z.meta)) + '.');
+  }
+  return partes.length ? '<p class="resumo">' + partes.join(' ') + '</p>' : '';
+}
+function sociosDoResumo() {
+  const r = R();
+  return S.p.config.socios.map((s, i) => Object.assign({ idx: i, nome: nomeSocio(s.id), detalhe: txt(s.detalhe), participacao: s.participacao }, r.por_socio[s.id] || {}, { id: s.id }));
+}
+function barraSocios() {
+  const ss = sociosDoResumo();
+  let marcas = '';
+  if (ss.length === 2) marcas = '<i class="meio" style="left:50%"><em>metade</em></i>';
+  return '<div class="barra2" role="img" aria-label="' + esc(ss.map(s => s.nome + ' ' + pct(s.percentual)).join(', ')) + '"><div class="barra2-t">' +
+    ss.map(s => '<span class="sg p' + Math.min(s.idx, 2) + '" style="width:' + larg(s.percentual) + '%"></span>').join('') + '</div>' + marcas + '</div>';
+}
+
+/* ── 1. Painel ── */
+function abaPainel() {
+  return blocoInvestido() + blocoPrevisaoGeral() + blocoAportes() + blocoPrevisto() + blocoPrazo() + blocoProximos() + blocoCategorias() + blocoUltimos();
+}
+function blocoInvestido() {
+  const r = R(), tot = cent(r.gasto_total), maq = cent(r.gasto_maquina);
+  const qm = inteiro(r.qtd_gastos_maquina), qo = inteiro(r.qtd_gastos_obra), q = inteiro(r.qtd_gastos);
+  const temCaixa = cent(r.caixa_obra) !== 0 || S.p.aportes.some(a => a.tipo === 'dinheiro') || S.p.gastos.some(g => g.pago_por === 'obra');
+  return '<section class="cx hero ar-a" style="--i:0"><div class="kl">Investido até agora</div>' +
+    '<div class="hero-v">' + brlG(r.gasto_total) + '</div>' +
+    '<p class="ks">' + q + ' ' + pl(q, 'lançamento', 'lançamentos') + (r.data_base ? ' · conferido em ' + esc(dataBR(r.data_base)) : '') + '</p>' +
+    fraseResumo() +
+    '<div class="split" role="img" aria-label="Divisão do total entre a máquina e a obra"><span class="s-m" style="width:' + larg(tot > 0 ? maq / tot * 100 : 0) + '%"></span><span class="s-o"></span></div>' +
+    '<div class="g2">' +
+    '<div class="kpi km"><div class="kl">Máquina</div><div class="kv">' + brl(r.gasto_maquina) + '</div><div class="ks">' + qm + ' ' + pl(qm, 'lançamento', 'lançamentos') + '</div></div>' +
+    '<div class="kpi ko"><div class="kl">Obra</div><div class="kv">' + brl(r.gasto_obra) + '</div><div class="ks">' + qo + ' ' + pl(qo, 'lançamento', 'lançamentos') + ' · projetos, licenças e demais gastos</div></div>' +
+    (temCaixa ? '<div class="kpi kc"><div class="kl">Caixa da obra</div><div class="kv">' + brl(r.caixa_obra) + '</div><div class="ks">Depósitos na conta da obra menos o que ela já pagou</div></div>' : '') +
+    '</div></section>';
+}
+function blocoAportes() {
+  const ss = sociosDoResumo();
+  const lados = ss.map((s, i) => '<div class="duo-s' + (ss.length === 2 && i === 1 ? ' fim' : '') + '"><div class="duo-n">' + ponto('p' + Math.min(s.idx, 2)) + esc(s.nome) + '</div>' +
+    '<div class="duo-v">' + brl(s.aporte_total) + '</div><div class="duo-p">' + pct(s.percentual) + ' do total aportado</div></div>').join('');
+  const corpo = '<div class="duo">' + lados + '</div>' + barraSocios() + equilibrio() +
+    '<div class="mais"><button type="button" class="bt lk" data-ir="aportes">Ver os aportes ' + IC.seta + '</button></div>';
+  return bloco('b', 1, 'Aportes dos sócios', totalAportado(), corpo);
+}
+function totalAportado() {      // quando há dinheiro parado na conta da obra, o total aportado é maior que o investido: a linha diz por quê
+  const r = R(), cx = cent(r.caixa_obra);
+  return 'Total aportado: <b class="num">' + brl(r.aportes_total) + '</b>' +
+    (cx !== 0 ? ' = investido <span class="num">' + brl(r.gasto_total) + '</span> ' + (cx < 0 ? '−' : '+') + ' caixa da obra <span class="num">' + brlC(Math.abs(cx)) + '</span>' : '');
+}
+/* v1.4 — o que falta orçar (aguardando orçamento). Os valores médios ficam FORA dos números do previsto e da expectativa:
+   aparecem à parte, com os totais "com as estimativas" que vêm prontos do build (sem eles, a conta é feita aqui, em centavos) */
+const RE_DIN = /^\d+\.\d{2}$/;
+const temEstimativa = x => RE_DIN.test(txt(x.estimativa)) && cent(x.estimativa) > 0;
+function aOrcar() {
+  const r = R(), itens = S.p.a_orcar, n = itens.length;
+  const somaC = itens.reduce((s, x) => s + (temEstimativa(x) ? cent(x.estimativa) : 0), 0);
+  const comN = itens.filter(temEstimativa).length;
+  const estC = RE_DIN.test(txt(r.estimativa_a_orcar)) ? cent(r.estimativa_a_orcar) : somaC;
+  const expT = RE_DIN.test(txt(r.expectativa_total_com_estimativas)) ? cent(r.expectativa_total_com_estimativas) : cent(r.expectativa_total) + estC;
+  const expO = RE_DIN.test(txt(r.expectativa_obra_com_estimativas)) ? cent(r.expectativa_obra_com_estimativas) : cent(r.expectativa_obra) + estC;
+  return { itens: itens, n: n, comN: comN, estC: estC, expT: expT, expO: expO };
+}
+const VER_A_ORCAR = n => '<button type="button" class="bt lk" data-ir="gastos" data-rola="a-orcar">Ver o que falta orçar' + (n ? ' (' + n + ')' : '') + ' ' + IC.seta + '</button>';
+/* v1.5 (01/12/2026; pedido do dono: "destaque o previsto de obra geral, pois da maneira que está podem entender errado") —
+   PREVISÃO GERAL DA OBRA = já gasto + o que falta pagar dos orçamentos recebidos + o valor médio do que ainda não foi orçado.
+   Os totais vêm prontos do build (expectativa_total_com_estimativas / expectativa_obra_com_estimativas). Dado publicado antes da
+   v1.4 (sem qtd_a_orcar e sem esses campos): vale a expectativa_total / expectativa_obra e a parte do valor médio não aparece.
+   Tudo em centavos; as partes só aparecem quando somam exatamente o total. */
+function previsaoGeral() {
+  const r = R(), a = aOrcar();
+  const v14 = r.qtd_a_orcar != null && RE_DIN.test(txt(r.expectativa_total_com_estimativas)) && RE_DIN.test(txt(r.expectativa_obra_com_estimativas));
+  const n = v14 ? a.n : 0, comN = v14 ? a.comN : 0;
+  const sem = !n ? 0 : r.qtd_a_orcar_sem_estimativa != null ? inteiro(r.qtd_a_orcar_sem_estimativa) : Math.max(0, n - comN);
+  return {
+    total: v14 ? cent(r.expectativa_total_com_estimativas) : cent(r.expectativa_total),
+    obra: v14 ? cent(r.expectativa_obra_com_estimativas) : cent(r.expectativa_obra),
+    gasto: cent(r.gasto_total), aPagar: cent(r.a_pagar), est: n ? a.estC : 0, n: n, comN: comN, sem: sem
+  };
+}
+function blocoPrevisaoGeral() {
+  const r = R(), x = previsaoGeral(), temMaq = cent(r.gasto_maquina) > 0;
+  const qI = k => k + ' ' + pl(k, 'item', 'itens'), qN = k => k + '\u00a0' + pl(k, 'item', 'itens');      // qN: "(19 itens)" não se separa na quebra de linha
+  const partes = [
+    { cls: 'pg-g', rot: 'Já gasto', sub: temMaq ? 'máquina ' + brl(r.gasto_maquina) + ' + obra ' + brl(r.gasto_obra) : '', c: x.gasto },
+    { cls: 'pg-a', rot: 'A pagar — orçamentos recebidos', sub: '', c: x.aPagar }
+  ];
+  if (x.n) partes.push({ cls: 'pg-e', rot: 'Ainda sem orçamento — valor médio\u00a0(' + qN(x.comN || x.n) + ')', sub: '', c: x.est, ad: !x.comN || x.est <= 0 });
+  const fecha = partes.reduce((s, p) => s + p.c, 0) === x.total && x.total > 0;
+  const nums = '<div class="pg-n"><div class="pg-t">' + (temMaq ? '<div class="pg-r">Máquina + obra</div>' : '') + '<div class="pg-v">' + brlGC(x.total) + '</div></div>' +
+    (temMaq ? '<div class="pg-o"><div class="pg-r">Só a obra (sem a máquina)</div><div class="pg-v">' + brlGC(x.obra) + '</div></div>' : '') + '</div>';
+  const frase = '<p class="ks pg-f">Tudo o que a obra deve custar: o que já foi gasto' + (x.n ? ', o que falta pagar dos orçamentos recebidos e o valor médio do que ainda não foi orçado.'
+    : ' e o que falta pagar dos orçamentos recebidos.') + '</p>';
+  const visiveis = partes.filter(p => p.c > 0);
+  const barra = fecha ? '<div class="pg-b" role="img" aria-label="' + esc('Composição da previsão: ' + partes.map(p => p.rot + ' ' + (p.ad ? 'a definir' : brlC(p.c))).join('; ')) + '">' +
+    visiveis.map(p => '<span class="' + p.cls + '" style="flex-grow:' + larg(p.c / x.total * 100) + '"></span>').join('') + '</div>' : '';
+  const linhas = fecha ? '<dl class="ext pg-l">' + partes.map(p => '<div class="' + p.cls + '"><dt><i class="pg-m"></i><span>' + esc(p.rot) +
+    (p.sub ? '<small>' + esc(p.sub) + '</small>' : '') + '</span></dt><dd' + (p.ad ? ' class="ad"' : '') + '>' + (p.ad ? 'A definir' : brlC(p.c)) + '</dd></div>').join('') + '</dl>' : '';
+  const nota = x.n ? '<p class="nota-cx al pg-nt">O valor médio é uma estimativa e muda quando os orçamentos chegarem.' +
+    (x.sem > 0 ? ' ' + qI(x.sem) + ' ainda sem valor médio ' + pl(x.sem, 'não entra', 'não entram') + ' nesta conta.' : '') + '</p>' : '';
+  const botoes = '<div class="mais' + (x.n ? ' dois' : '') + '">' + (x.n ? VER_A_ORCAR(0) : '') + '<button type="button" class="bt lk" data-ir="gastos">Ver os orçamentos ' + IC.seta + '</button></div>';
+  return '<section class="cx hero pg ar-p" id="previsao-geral" style="--i:1"><h2 class="kl">Previsão geral da obra</h2>' + nums + frase + barra + linhas + nota + botoes + '</section>';
+}
+/* "Orçamentos recebidos" (até a v1.4 era o bloco do previsto, do pago e do a pagar, com as notas da expectativa): só o que já tem orçamento; a previsão geral fica no bloco de cima */
+function blocoPrevisto() {
+  const r = R(), n = S.p.orcamentos.length;
+  if (!n) return bloco('c', 2, 'Orçamentos recebidos', '', vazio('pasta', 'Ainda sem orçamentos', 'Os orçamentos entram aqui assim que forem enviados.'));
+  const corpo = '<dl class="ext">' +
+    '<div><dt>Orçado<small>' + n + ' ' + pl(n, 'orçamento', 'orçamentos') + '</small></dt><dd>' + brl(r.previsto_total) + '</dd></div>' +
+    '<div><dt>Pago</dt><dd>' + brl(r.pago_orcado) + '</dd></div>' +
+    '<div class="forte"><dt>A pagar</dt><dd>' + brl(r.a_pagar) + '</dd></div></dl>' +
+    '<div class="prog" role="img" aria-label="Parte já paga do orçado"><span style="width:' + larg(r.percentual_pago) + '%"></span></div>' +
+    '<p class="ks">' + pct(r.percentual_pago) + ' do orçado já foi pago</p>' +
+    '<div class="mais"><button type="button" class="bt lk" data-ir="gastos">Ver os orçamentos ' + IC.seta + '</button></div>';
+  return bloco('c', 2, 'Orçamentos recebidos', '', corpo);
+}
+function faltam(n, hoje) {      // texto e situação de um prazo em relação a hoje
+  if (n == null) return { n: null, t: '', venc: false };
+  const d = n - hoje;
+  if (d > 0) return { n: d, t: 'faltam ' + d + ' ' + pl(d, 'dia', 'dias'), venc: false };
+  if (d === 0) return { n: 0, t: 'é hoje', venc: false };
+  return { n: -d, t: 'vencido há ' + (-d) + ' ' + pl(-d, 'dia', 'dias'), venc: true };
+}
+function cartaoPrazo(rot, iso, cls) {
+  const f = faltam(diaN(iso), hojeN());
+  if (f.n == null) return '<div class="kpi ' + cls + '"><div class="kl">' + rot + '</div><div class="ks">Data a definir</div></div>';
+  return '<div class="kpi ' + cls + (f.venc ? ' venc' : '') + '"><div class="kl">' + rot + ' · ' + esc(mesAno(iso)) + '</div>' +
+    '<div class="dias">' + f.n + '<small>' + (f.venc ? pl(f.n, 'dia de atraso', 'dias de atraso') : pl(f.n, 'dia', 'dias')) + '</small></div>' +
+    '<div class="ks">' + (f.venc ? 'Venceu em ' : f.n === 0 ? 'Vence hoje, ' : 'Até ') + esc(dataBR(iso)) + '</div></div>';
+}
+function blocoPrazo() {
+  const z = R().prazo;
+  const corpo = '<div class="prz">' + cartaoPrazo('Meta', z.meta, 'meta') + cartaoPrazo('Limite', z.limite, 'lim') + '</div>' + linhaDoTempo(false);
+  return bloco('d', 3, 'Prazo da obra', 'Contagem regressiva', corpo);
+}
+function venceTexto(iso) {
+  const d = diaN(iso), h = hojeN();
+  if (d == null) return { t: 'Sem vencimento', cls: '' };
+  const k = d - h;
+  if (k < 0) return { t: 'Vencida há ' + (-k) + ' ' + pl(-k, 'dia', 'dias'), cls: 'er' };
+  if (k === 0) return { t: 'Vence hoje', cls: 'al' };
+  if (k <= 7) return { t: 'Vence em ' + k + ' ' + pl(k, 'dia', 'dias'), cls: 'al' };
+  return { t: 'Vence em ' + k + ' ' + pl(k, 'dia', 'dias'), cls: '' };
+}
+function selo(texto, cls) { return '<span class="selo ' + (cls || '') + '">' + (cls ? ponto(cls) : '') + esc(texto) + '</span>'; }
+function blocoProximos() {
+  const r = R(), px = r.proximos_pagamentos, MAX = 5;
+  // o que há a pagar e ainda não tem parcela com vencimento (calculado no build): a lista só traz as parcelas com data, e sem
+  // esta linha o grosso do "a pagar" ficava escondido aqui. Dado publicado por versão anterior não traz o campo: nada aparece.
+  const sd = r.a_pagar_sem_data != null ? cent(r.a_pagar_sem_data) : 0, qsd = inteiro(r.qtd_orcamentos_sem_data);
+  const semData = sd > 0 ? '<p class="nota-cx px-sd">' + (px.length ? 'Mais ' : '') + '<b class="num">' + brlC(sd) + '</b> a pagar ainda sem data definida' +
+    (qsd > 0 ? ' (' + qsd + '\u00a0' + pl(qsd, 'orçamento', 'orçamentos') + ')' : '') + '.</p>' : '';
+  let corpo;
+  if (!px.length) {
+    corpo = sd > 0
+      ? vazio('relogio', 'Nenhum pagamento com data', 'As parcelas aparecem aqui quando tiverem vencimento definido.', true) + semData +
+        '<div class="mais"><button type="button" class="bt lk" data-ir="gastos">Ver os orçamentos ' + IC.seta + '</button></div>'
+      : vazio('relogio', 'Nenhum pagamento programado', S.p.orcamentos.length ? 'Não há parcelas em aberto no momento.' : 'Os vencimentos aparecem aqui quando os orçamentos tiverem parcelas.', true);
+  } else {
+    corpo = '<ul class="prox">' + px.slice(0, MAX).map(x => {
+      const v = venceTexto(x.venc);
+      return '<li><div class="px-t">' + esc(x.item) + '<small>' + esc(txt(x.fornecedor) || 'Fornecedor a definir') + '</small></div>' +
+        '<div class="px-v">' + brl(x.valor) + '</div>' +
+        '<div class="px-d"><span class="num">' + esc(dataBR(x.venc)) + '</span>' + selo(v.t, v.cls) + '<span>parcela ' + inteiro(x.parcela) + ' de ' + inteiro(x.parcelas) + '</span></div></li>';
+    }).join('') + '</ul>' + semData +
+      '<div class="mais"><button type="button" class="bt lk" data-ir="gastos">' + (px.length > MAX ? 'Ver todos os ' + px.length + ' pagamentos' : 'Ver os orçamentos') + ' ' + IC.seta + '</button></div>';
+  }
+  return bloco('e', 5, 'Próximos pagamentos', px.length ? px.length + ' ' + pl(px.length, 'parcela em aberto', 'parcelas em aberto') : '', corpo);
+}
+function blocoCategorias() {
+  const cs = R().por_categoria;
+  if (!cs.length) return bloco('f', 4, 'Gastos por categoria', '', vazio('', 'Sem lançamentos', 'Os gastos aparecem aqui assim que forem lançados.', true));
+  const v = cs.map(c => cent(c.total));
+  // uma categoria muito maior que as outras (a máquina) fica fora da escala, para as demais poderem ser comparadas
+  const fora = cs.length > 1 && v[0] > 4 * v[1];
+  const base = fora ? v[1] : v[0];
+  const corpo = '<ul class="cats">' + cs.map((c, i) => {
+    const q = inteiro(c.quantidade), ehFora = fora && i === 0;
+    // percentual calculado no build: as categorias da obra sobre o total da obra; a máquina sobre o total geral
+    const parte = c.percentual_obra != null ? pct(c.percentual_obra) + ' da obra' : pct(c.percentual) + ' do total';
+    return '<li><div class="cat-top"><span class="cat-n">' + esc(c.categoria) + '</span><span class="cat-v">' + brl(c.total) + '</span></div>' +
+      '<div class="cat-bar"><span class="' + (ehFora ? 'fora' : '') + '" style="width:' + (ehFora ? '100.00' : larg(base > 0 ? v[i] / base * 100 : 0)) + '%"></span></div>' +
+      '<div class="cat-sub">' + q + ' ' + pl(q, 'lançamento', 'lançamentos') + ' · ' + parte + (ehFora ? ' · não entra na comparação das barras' : '') + '</div></li>';
+  }).join('') + '</ul>';
+  return bloco('f', 4, 'Gastos por categoria', fora ? 'As barras comparam as categorias da obra' : '', corpo);
+}
+function ordena(gs, ord) {
+  const a = gs.slice();
+  const porData = (x, y, semDataNoFim) => {
+    if (x._n == null && y._n == null) return 0;
+    if (x._n == null) return semDataNoFim ? 1 : -1;
+    if (y._n == null) return semDataNoFim ? -1 : 1;
+    return x._n - y._n;
+  };
+  const id = (x, y) => (txt(x.id) < txt(y.id) ? -1 : txt(x.id) > txt(y.id) ? 1 : 0);
+  if (ord === 'antigos') a.sort((x, y) => porData(x, y, false) || id(x, y));
+  else if (ord === 'maior') a.sort((x, y) => y._c - x._c || id(x, y));
+  else if (ord === 'menor') a.sort((x, y) => x._c - y._c || id(x, y));
+  else a.sort((x, y) => -porData(x, y, false) || -id(x, y));
+  return a;
+}
+function linhaGasto(g) {
+  const pg = pagador(g.pago_por), nn = g._docs.length;
+  return '<li><button type="button" class="g" data-g="' + esc(g.id) + '"><span class="g-in">' +
+    '<span class="g-d">' + esc(quando(g)) + '</span><span class="g-v">' + brl(g.valor) + '</span>' +
+    '<span class="g-t">' + esc(g.descricao) + (txt(g.fornecedor) ? '<small>' + esc(g.fornecedor) + '</small>' : '') + (g._motivoLista ? '<small>' + esc(g._motivoLista) + '</small>' : '') + '</span>' +
+    '<span class="g-x"><span class="chip">' + esc(g.categoria) + '</span><span class="chip">' + ponto(pg.cls) + esc(pg.nome) + '</span>' +
+    // pendente = "Documento pendente", a mesma palavra do filtro: "Sem documento" ao lado de "Sem comprovante" parecia a mesma coisa
+    '<span class="chip">' + (g._semNota ? 'Não se aplica' : g._motivo ? ponto('tr') + 'Sem comprovante' : ponto(nn ? 'ok' : 'oco') + (nn ? (nn === 1 ? 'Com documento' : nn + ' documentos') : 'Documento pendente')) + '</span></span>' +
+    '</span></button></li>';
+}
+const CAB_LISTA = '<div class="lst-h" aria-hidden="true"><span>Data</span><span>Descrição</span><span>Categoria</span><span>Quem pagou</span><span>Documento</span><span>Valor</span></div>';
+function blocoUltimos() {
+  const gs = ordena(S.p.gastos, 'recentes').slice(0, 5);
+  const corpo = gs.length
+    ? CAB_LISTA + '<ul class="lst tab">' + gs.map(linhaGasto).join('') + '</ul><div class="mais"><button type="button" class="bt lk" data-ir="gastos" data-rola="g-topo">Ver todos os gastos ' + IC.seta + '</button></div>'
+    : vazio('', 'Sem lançamentos', 'Os gastos aparecem aqui assim que forem lançados.', true);
+  return bloco('g', 6, 'Últimos lançamentos', gs.length ? (ehMouse() ? 'Clique' : 'Toque') + ' em um lançamento para ver os detalhes e o documento' : '', corpo);
+}
+
+/* ── 2. Aportes ── */
+const TIPO_APORTE = { maquina: 'Máquina (aporte em bem)', dinheiro: 'Depósito na conta da obra', reembolso: 'Acerto entre sócios' };
+function abaAportes() {
+  const r = R(), ss = sociosDoResumo();
+  const cartoes = '<div class="socs">' + ss.map((s, i) => {
+    const q = inteiro(s.qtd_pagamentos_diretos);
+    const marca = r.socio_a_frente && s.id === r.socio_a_frente ? selo('À frente', 'mg') : (r.socio_a_frente && s.id === r.socio_atras ? selo('A igualar', 'al') : '');
+    return '<section class="cx soc p' + Math.min(s.idx, 2) + '" style="--i:' + i + '"><div class="soc-h"><div><h3>' + esc(s.nome) + '</h3>' + (s.detalhe ? '<p>' + esc(s.detalhe) + '</p>' : '') + '</div>' + marca + '</div>' +
+      '<div class="kl">Total aportado</div><div class="soc-tot"><div class="kv">' + brl(s.aporte_total) + '</div><div class="soc-pct">' + pct(s.percentual) + ' do total</div></div>' +
+      '<div class="prog" role="img" aria-label="Parte deste sócio no total aportado"><span style="width:' + larg(s.percentual) + '%;background:var(--' + (s.idx === 0 ? 'magenta' : s.idx === 1 ? 'cyan' : 'ink') + ')"></span></div>' +
+      '<dl class="ext"><div><dt>Aportes<small>máquina, depósitos e acertos</small></dt><dd>' + brl(s.aporte_explicito) + '</dd></div>' +
+      '<div><dt>Pagamentos diretos<small>' + (q ? q + ' ' + pl(q, 'gasto da obra pago', 'gastos da obra pagos') + ' pelo sócio' : 'nenhum até agora') + '</small></dt><dd>' + brl(s.pagamentos_diretos) + '</dd></div></dl></section>';
+  }).join('') + '</div>';
+
+  const eq = bloco('', 2, 'Equilíbrio entre os sócios', totalAportado(), barraSocios() + equilibrio());
+
+  const linhas = S.p.aportes.map(a => {
+    const reemb = a.tipo === 'reembolso';
+    const quem = reemb ? esc(nomeSocio(a.de)) + ' → ' + esc(nomeSocio(a.para)) : esc(nomeSocio(a.centro));
+    const cls = reemb ? '' : 'p' + Math.min((S.socio[a.centro] || { idx: 2 }).idx, 2);
+    const doc = S.anexo['a:' + a.id];
+    return '<tr><td data-l="Data" class="nq"><span>' + esc(quando(a)) + '</span></td>' +
+      '<td data-l="Sócio" class="nq"><span>' + (cls ? ponto(cls) : '') + quem + '</span></td>' +
+      '<td data-l="Aportado por" class="nq' + (txt(a.quem) ? '' : ' vz') + '"><span>' + esc(a.quem) + '</span></td>' +
+      '<td data-l="Descrição" class="c-desc">' + esc(a.descricao) + (txt(a.obs) ? '<small>' + escObs(a.obs) + '</small>' : '') + '</td>' +
+      '<td data-l="Tipo"><span>' + esc(TIPO_APORTE[a.tipo] || txt(a.tipo)) + (reemb ? '<small>transferência entre sócios — não entra na soma</small>' : '') + '</span></td>' +
+      '<td data-l="Valor" class="n"><span>' + brl(a.valor) + '</span></td>' +
+      '<td data-l="Documento" class="nq">' + (doc ? '<button type="button" class="bt" data-anexo="a:' + esc(a.id) + '" aria-label="' + esc(VER_DOC[doc.tipo] + ' — ' + doc.titulo) + '">' + IC.doc + esc(TIPO_CURTO[doc.tipo]) + '</button>' : '<span class="mut">Sem documento</span>') + '</td></tr>';
+  }).join('');
+  // fechamento da tabela com os totais do build: aportes lançados + pagamentos diretos = total aportado (o mesmo do bloco de cima)
+  const pe = (rot, v, cls) => '<tr class="soma' + (cls ? ' ' + cls : '') + '"><td colspan="5">' + rot + '</td><td class="n">' + v + '</td><td class="vz"></td></tr>';
+  const tabela = S.p.aportes.length
+    ? '<div class="rola"><table class="tb"><thead><tr><th>Data</th><th>Sócio</th><th>Aportado por</th><th>Descrição</th><th>Tipo</th><th style="text-align:right">Valor</th><th>Documento</th></tr></thead><tbody>' + linhas +
+      pe('Aportes lançados (sem os pagamentos diretos)', brl(r.aportes_lancados)) +
+      pe('+ Pagamentos diretos dos sócios', brl(r.pagamentos_diretos_total), 'meio-s') +
+      pe('= Total aportado', brl(r.aportes_total), 'fim-s') + '</tbody></table></div>'
+    : vazio('', 'Sem aportes lançados', 'Os aportes aparecem aqui assim que forem lançados.', true);
+  const tb = bloco('', 3, 'Aportes lançados', S.p.aportes.length + ' ' + pl(S.p.aportes.length, 'lançamento', 'lançamentos'), tabela);
+
+  const diretos = ss.map(s => {
+    const gs = ordena(S.p.gastos.filter(g => g.pago_por === s.id), 'recentes');
+    if (!gs.length) return '<div class="rec sem"><b>' + esc(s.nome) + '</b> — nenhum pagamento direto até agora.</div>';
+    return '<details class="rec"><summary>' + ponto('p' + Math.min(s.idx, 2)) + '<span class="rec-t">' + esc(s.nome) + '<small>' + gs.length + ' ' + pl(gs.length, 'pagamento direto', 'pagamentos diretos') + '</small></span>' +
+      '<span class="rec-v">' + brl(s.pagamentos_diretos) + '</span>' + IC.prox + '</summary><div class="rec-c">' + CAB_LISTA + '<ul class="lst tab">' + gs.map(linhaGasto).join('') + '</ul></div></details>';
+  }).join('');
+  const dir = bloco('', 4, 'Pagamentos diretos de cada sócio', 'Gastos da obra pagos pelo próprio sócio; contam como aporte dele', diretos);
+  return cartoes + eq + tb + dir;
+}
+
+/* ── 3. Gastos e previsão ── */
+const STATUS_ORC = { 'orçado': ['Orçado', ''], 'contratado': ['Contratado', 'cy'], 'em execução': ['Em execução', 'mg'], 'concluído': ['Concluído', 'ok'] };
+function cartaoOrcamento(o) {
+  const v = cent(o.valor), pago = cent(o.pago), st = STATUS_ORC[o.status] || [maiuscula(o.status) || 'Orçado', ''];
+  const ps = lista(o.parcelas), pagas = ps.filter(x => x && x.pago).length, arq = S.anexo['o:' + o.id];
+  const prazo = o.prazo_inicio && o.prazo_fim ? '<p class="ks">Prazo: ' + esc(dataBR(o.prazo_inicio)) + ' a ' + esc(dataBR(o.prazo_fim)) + '</p>'
+    : o.prazo_inicio ? '<p class="ks">Prazo: a partir de ' + esc(dataBR(o.prazo_inicio)) + ' (término a definir)</p>'
+    : o.prazo_fim ? '<p class="ks">Prazo: até ' + esc(dataBR(o.prazo_fim)) + ' (início a definir)</p>' : '';
+  const parcelas = ps.length ? '<details class="rec"><summary><span class="rec-t">Parcelas<small>' + pagas + ' de ' + ps.length + ' ' + pl(pagas, 'paga', 'pagas') + '</small></span>' + IC.prox + '</summary><div class="rec-c"><ul class="parc">' +
+    ps.map((x, i) => {
+      const s = x.pago ? { t: 'Paga', cls: 'ok' } : venceTexto(x.venc);
+      return '<li><span class="pc-n">' + (i + 1) + '/' + ps.length + '</span><span class="pc-d">' + esc(dataBR(x.venc)) + '</span><span class="pc-v">' + brl(x.valor) + '</span>' +
+        '<span class="pc-s">' + selo(s.t, s.cls) + (x.gasto_id && S.gasto[x.gasto_id] ? '<button type="button" class="bt lk" data-g="' + esc(x.gasto_id) + '">Ver pagamento</button>' : '') + '</span></li>';
+    }).join('') + '</ul></div></details>' : '<p class="ks" style="margin-top:8px">Datas das parcelas ainda não definidas.</p>';
+  return '<article class="orc" id="orc-' + esc(o.id) + '"><div class="orc-h"><div><h3>' + esc(o.item) + '</h3><p>' + esc(txt(o.fornecedor) || 'Fornecedor a definir') + ' · ' + esc(o.categoria) + '</p></div>' + selo(st[0], st[1]) + '</div>' +
+    '<dl class="ext"><div><dt>Valor</dt><dd>' + brl(o.valor) + '</dd></div><div><dt>Pago</dt><dd>' + brl(o.pago) + '</dd></div><div class="forte"><dt>A pagar</dt><dd>' + brl(o.a_pagar) + '</dd></div></dl>' +
+    '<div class="prog" role="img" aria-label="Parte já paga deste orçamento"><span style="width:' + larg(v > 0 ? pago / v * 100 : 0) + '%"></span></div>' + prazo +
+    (txt(o.obs) ? '<p class="obs">' + escObs(o.obs) + '</p>' : '') + parcelas +
+    (arq ? '<button type="button" class="bt" data-anexo="o:' + esc(o.id) + '" aria-label="' + esc(VER_DOC[arq.tipo] + ' — ' + arq.titulo) + '">' + IC.doc + esc(VER_DOC[arq.tipo]) + '</button>' : '') + '</article>';
+}
+function abaGastos() {
+  const p = S.p, r = R(), n = p.orcamentos.length;
+  let orc;
+  // v1.5 — a previsão geral da obra numa linha de destaque, acima dos números dos orçamentos, com o atalho do que falta orçar
+  const pg = previsaoGeral(), pgLinha = pg.total > 0 ? '<div class="pg-linha"><p>Previsão geral da obra: <b class="num">' + brlC(pg.total) + '</b>' +
+    (cent(r.gasto_maquina) > 0 ? ' (só a obra <span class="num">' + brlC(pg.obra) + '</span>)' : '') + '</p>' + (p.a_orcar.length ? VER_A_ORCAR(p.a_orcar.length) : '') + '</div>' : '';
+  if (!n) {
+    orc = bloco('', 0, 'Orçamentos e previsão', '', pgLinha + vazio('pasta', 'Ainda sem orçamentos', 'Os orçamentos entram aqui assim que forem enviados.'));
+  } else {
+    orc = bloco('', 0, 'Orçamentos e previsão', n + ' ' + pl(n, 'orçamento', 'orçamentos'),
+      '<div class="atalho"><button type="button" class="bt lk" data-ir="gastos" data-rola="g-topo">Ir para os gastos lançados ' + IC.seta + '</button></div>' + pgLinha +
+      '<div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">' +
+      '<div class="kpi"><div class="kl">Orçado</div><div class="kv">' + brl(r.previsto_total) + '</div></div>' +
+      '<div class="kpi kc"><div class="kl">Pago</div><div class="kv">' + brl(r.pago_orcado) + '</div></div>' +
+      '<div class="kpi ko"><div class="kl">A pagar</div><div class="kv">' + brl(r.a_pagar) + '</div></div></div>' +
+      '<div class="orcs">' + p.orcamentos.map(cartaoOrcamento).join('') + '</div>');
+  }
+  const cats = [];
+  lista(p.config.categorias).concat(p.gastos.map(g => g.categoria)).forEach(c => { if (txt(c) && cats.indexOf(c) < 0) cats.push(c); });
+  const pags = p.config.socios.map(s => s.id);
+  ['obra', 'aportes_iniciais'].forEach(k => { if (p.gastos.some(g => g.pago_por === k)) pags.push(k); });
+  // documentos (nota fiscal ou comprovante): a conta é só dos gastos em que o documento se aplica (a máquina, aporte inicial em bem, fica de fora)
+  const docs = contaDocs(), qtd = p.gastos.length;
+  const filtros = '<div class="filtros" id="g-topo">' +
+    '<div class="f-busca"><label class="f-rot" for="f-q">Buscar</label><div class="f-cp">' + IC.lupa + '<input id="f-q" class="cp" type="search" placeholder="Descrição, valor ou data" autocomplete="off" enterkeyhint="search"></div></div>' +
+    '<div class="f-larga"><label class="f-rot" for="f-cat">Categoria</label><select id="f-cat" class="cp"><option value="">Todas</option>' + cats.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('') + '</select></div>' +
+    '<div class="f-larga"><label class="f-rot" for="f-pag">Quem pagou</label><select id="f-pag" class="cp"><option value="">Todos</option>' + pags.map(k => '<option value="' + esc(k) + '">' + esc(pagador(k).nome) + '</option>').join('') + '</select></div>' +
+    '<div class="f-larga"><label class="f-rot" for="f-nota">Documento</label><select id="f-nota" class="cp"><option value="">Todos</option><option value="com">Anexado</option><option value="sem">Pendente</option>' +
+    (docs.semC ? '<option value="semc">Sem comprovante</option>' : '') + '</select></div>' +
+    '<div class="f-larga"><label class="f-rot" for="f-ord">Ordem</label><select id="f-ord" class="cp"><option value="recentes">Recentes</option><option value="antigos">Antigos</option><option value="maior">Maior valor</option><option value="menor">Menor valor</option></select></div>' +
+    '</div><div class="tot" id="g-tot" role="status" aria-live="polite"></div>' + CAB_LISTA + '<ul class="lst tab" id="g-lista"></ul><div id="g-nada"></div>';
+  // com despesa sem comprovante, a conta é a dos gastos que precisam de documento; as sem comprovante aparecem à parte, sem esconder
+  const semC = semComprovanteTexto(docs);
+  const gastos = bloco('', 2, 'Gastos lançados', qtd ? docs.com + ' de ' + docs.apl + ' ' + (semC ? pl(docs.apl, 'gasto', 'gastos') : pl(docs.apl, 'gasto da obra', 'gastos da obra')) + ' com documento anexado' +
+    (docs.sem ? ' · ' + pl(docs.sem, 'falta', 'faltam') + ' ' + docs.sem : '') + (semC ? ' · ' + semC : '') : '', filtros);
+  return orc + blocoAOrcar() + gastos;
+}
+/* v1.4 — "Aguardando orçamento": o que ainda falta orçar, com o valor médio de cada item (ou "A definir") */
+function linhaAOrcar(x) {
+  const v = temEstimativa(x), base = txt(x.estimativa_base), q = txt(x.quantidade), obs = txt(x.obs);
+  return '<li class="ao" id="ao-' + esc(x.id) + '"><div class="ao-c"><b class="ao-t">' + esc(x.item) + '</b>' +
+    (q ? '<span class="ao-q">' + escObs(q) + '</span>' : '') +
+    '<span class="ao-x">' + (txt(x.categoria) ? '<span class="chip">' + esc(x.categoria) + '</span>' : '') + selo('Aguardando orçamento', 'al') + '</span>' +
+    (obs ? '<p class="ao-o">' + escObs(obs) + '</p>' : '') + '</div>' +
+    '<div class="ao-v"><span class="kl">Valor médio</span><span class="ao-e' + (v ? '' : ' ad') + '">' + (v ? brl(x.estimativa) : 'A definir') + '</span>' +
+    (base ? '<small>' + escObs(base) + '</small>' : '') + '</div></li>';
+}
+function blocoAOrcar() {
+  const a = aOrcar();
+  if (!a.n) return '';
+  const q = a.n + ' ' + pl(a.n, 'item', 'itens');
+  const comValor = a.comN > 0 && a.estC > 0;
+  const sub = comValor ? q + ' · estimativa <span class="num">' + brlC(a.estC) + '</span> (' + a.comN + ' com valor médio)' : q + ' · valores médios a definir';
+  const corpo = '<p class="ks ao-exp">O que ainda falta orçar. O valor médio serve só para prever o gasto — não é orçamento. O item sai desta lista quando o orçamento chegar.</p>' +
+    '<div class="g2"><div class="kpi ka"><div class="kl">Estimativa (valores médios)</div><div class="kv' + (comValor ? '' : ' ad') + '">' + (comValor ? brlC(a.estC) : 'A definir') + '</div>' +
+    '<div class="ks">' + a.comN + ' de ' + q + ' com valor médio</div></div></div>' +
+    '<ul class="lst ao-l">' + a.itens.map(linhaAOrcar).join('') + '</ul>';
+  return bloco('', 1, 'Aguardando orçamento', sub, corpo, '', 'a-orcar');
+}
+function ligaFiltros() {
+  const q = $('#f-q');
+  if (!q) return;
+  const campos = { cat: $('#f-cat'), pag: $('#f-pag'), nota: $('#f-nota'), ord: $('#f-ord') };
+  q.value = S.f.q;
+  Object.keys(campos).forEach(k => {
+    const el = campos[k];
+    el.value = S.f[k];
+    if (el.value !== S.f[k]) { S.f[k] = k === 'ord' ? 'recentes' : ''; el.value = S.f[k]; }   // opção que deixou de existir
+    el.addEventListener('change', () => { S.f[k] = el.value; listaGastos(); });
+  });
+  let t = 0;
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { S.f.q = q.value; listaGastos(); }, 130); });
+}
+function listaGastos() {
+  const ul = $('#g-lista');
+  if (!ul) return;
+  const f = S.f, termos = norm(f.q).split(/\s+/).filter(Boolean);
+  let gs = S.p.gastos.filter(g =>
+    (!f.cat || g.categoria === f.cat) && (!f.pag || g.pago_por === f.pag) &&
+    (!f.nota || (f.nota === 'com' ? g._docs.length > 0 : f.nota === 'semc' ? !!g._motivo : !g._docs.length && !g._semNota && !g._motivo)) && termos.every(t => g._h.indexOf(t) >= 0));
+  gs = ordena(gs, f.ord);
+  const soma = gs.reduce((s, g) => s + g._c, 0), total = S.p.gastos.length;
+  const filtrado = !!(f.q.trim() || f.cat || f.pag || f.nota);
+  ul.innerHTML = gs.map(linhaGasto).join('');
+  ul.hidden = !gs.length;
+  const cab = ul.previousElementSibling;
+  if (cab && cab.classList.contains('lst-h')) cab.hidden = !gs.length;
+  $('#g-nada').innerHTML = gs.length ? '' : vazio('', total ? 'Nenhum gasto encontrado' : 'Sem lançamentos', total ? 'Nenhum lançamento corresponde a essa busca. Limpe os filtros para ver todos.' : 'Os gastos aparecem aqui assim que forem lançados.', true);
+  $('#g-tot').innerHTML = '<span class="tot-q">' + (filtrado ? gs.length + ' de ' + total + ' ' + pl(total, 'lançamento', 'lançamentos') : total + ' ' + pl(total, 'lançamento', 'lançamentos')) +
+    (filtrado ? '<button type="button" class="bt lk" data-limpa="1">Limpar filtros</button>' : '') + '</span><span class="tot-v">' + brlGC(soma) + '</span>';
+  medeTotal();
+}
+function medeTotal() {       // altura da faixa do total: o cabeçalho das colunas fica preso logo abaixo dela ao rolar
+  const t = $('#g-tot');
+  if (t && t.offsetHeight) t.parentNode.style.setProperty('--toth', t.offsetHeight + 'px');
+}
+
+/* ── 4. Cronograma ── */
+function escalaTempo() {
+  const z = R().prazo, hoje = hojeN(), meta = diaN(z.meta), lim = diaN(z.limite);
+  let ini = hoje, fim = hoje;
+  [meta, lim].forEach(n => { if (n != null) fim = Math.max(fim, n); });
+  S.p.cronograma.etapas.forEach(e => {
+    [e.inicio_prev, e.inicio_real].forEach(d => { const n = diaN(d); if (n != null) ini = Math.min(ini, n); });
+    [e.fim_prev, e.fim_real].forEach(d => { const n = diaN(d); if (n != null) fim = Math.max(fim, n); });
+  });
+  if (fim - ini < 30) fim = ini + 30;
+  const pos = n => Math.min(100, Math.max(0, (n - ini) / (fim - ini) * 100));
+  return { ini: ini, fim: fim, hoje: hoje, meta: meta, lim: lim, pos: pos };
+}
+function linhaDoTempo(comLegenda) {
+  const E = escalaTempo(), z = R().prazo;
+  const meses = [];
+  const d0 = new Date(E.ini * DIA);
+  let a = d0.getUTCFullYear(), m = d0.getUTCMonth() + 1;
+  for (let k = 0; k < 240; k++) {
+    if (m > 11) { m = 0; a++; }
+    const n = Math.round(Date.UTC(a, m, 1) / DIA);
+    if (n > E.fim) break;
+    meses.push({ n: n, m: m, a: a });
+    m++;
+  }
+  const passo = Math.max(1, Math.ceil(meses.length / 7));
+  // mês que cai junto de um marcador (hoje, meta ou limite) não é escrito: o rótulo ficaria debaixo do marcador e seria lido
+  // como a data dele (a meta de 30/04 pareceria "mai"); a data exata de cada marcador está na legenda
+  const perto = x => [E.hoje, E.meta, E.lim].some(n => n != null && Math.abs(E.pos(n) - x) < 4);
+  const marcas = meses.filter((x, i) => i % passo === 0).filter(x => E.pos(x.n) > 5 && E.pos(x.n) < 96 && !perto(E.pos(x.n)))
+    .map((x, i) => '<span class="tl-mes" style="left:' + larg(E.pos(x.n)) + '%">' + MESES_C[x.m] + (x.m === 0 || i === 0 ? '/' + String(x.a).slice(2) : '') + '</span>').join('');
+  const rot = 'Linha do tempo de ' + dataBR(new Date(E.ini * DIA).toISOString()) + ' a ' + dataBR(new Date(E.fim * DIA).toISOString());
+  let h = '<div class="tl" role="img" aria-label="' + esc(rot) + '"><div class="tl-trilho">' +
+    (E.hoje > E.ini ? '<span class="tl-pass" style="width:' + larg(E.pos(E.hoje)) + '%"></span>' : '') + marcas +
+    (E.lim != null ? '<i class="tl-m lim" style="left:' + larg(E.pos(E.lim)) + '%"></i>' : '') +
+    (E.meta != null ? '<i class="tl-m meta" style="left:' + larg(E.pos(E.meta)) + '%"></i>' : '') +
+    '<i class="tl-m" style="left:' + larg(E.pos(E.hoje)) + '%"></i></div></div>';
+  const fm = faltam(E.meta, E.hoje), fl = faltam(E.lim, E.hoje);
+  h += '<ul class="tl-leg">' +
+    '<li><i class="mk"></i><span><b>Hoje</b> ' + esc(dataBR(new Date(E.hoje * DIA).toISOString())) + '</span></li>' +
+    (E.meta != null ? '<li><i class="mk meta"></i><span><b>Meta</b> ' + esc(dataBR(z.meta)) + (comLegenda ? ' · ' + fm.t : '') + '</span></li>' : '') +
+    (E.lim != null ? '<li><i class="mk lim"></i><span><b>Limite</b> ' + esc(dataBR(z.limite)) + (comLegenda ? ' · ' + fl.t : '') + '</span></li>' : '') + '</ul>';
+  return h;
+}
+function situacaoEtapa(e, hoje) {      // a mesma regra do build (situacao_etapa, em build/publica.py), que avisa antes de publicar
+  const p = Number(e.pct) || 0, fp = diaN(e.fim_prev), ip = diaN(e.inicio_prev);
+  if (e.fim_real || p >= 100) return ['Concluída', 'ok'];
+  // datas previstas que ainda não valem (ex.: contrato sem a data do sinal): enquanto a etapa não começa de verdade, não há atraso a apontar
+  if (e.datas_a_confirmar === true && !e.inicio_real) return p > 0 ? ['Em andamento', 'cy'] : ['Datas a confirmar', ''];
+  if (fp != null && fp < hoje) return ['Atrasada', 'er'];
+  if (e.inicio_real || p > 0) return ['Em andamento', 'cy'];
+  if (ip != null && ip < hoje) return ['Início atrasado', 'al'];
+  return ['A iniciar', ''];
+}
+function abaCronograma() {
+  const es = S.p.cronograma.etapas, E = escalaTempo(), z = R().prazo;
+  const topo = bloco('', 0, 'Linha do tempo', E.ini < E.hoje ? 'Do início das etapas até o limite da obra' : 'De hoje até o limite da obra',
+    '<div class="prz" style="margin-bottom:6px">' + cartaoPrazo('Meta', z.meta, 'meta') + cartaoPrazo('Limite', z.limite, 'lim') + '</div>' + linhaDoTempo(true));
+  let corpo;
+  if (!es.length) {
+    corpo = vazio('agenda', 'Cronograma em montagem', 'As etapas e os prazos de cada fornecedor entram aqui conforme os contratos forem fechados.');
+  } else {
+    corpo = '<ul class="tl-leg" style="margin:0 0 12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><li><i class="mk"></i><span>Linha escura: hoje</span></li><li><i class="mk meta"></i><span>Linha rosa: meta</span></li><li><i class="mk lim"></i><span>Linha vermelha: limite</span></li><li><i class="mk fx"></i><span>Faixa cinza: período previsto</span></li></ul>' +
+      '<ul class="ets">' + es.map(e => {
+      const st = situacaoEtapa(e, E.hoje), p = Math.min(100, Math.max(0, Number(e.pct) || 0));
+      const a = diaN(e.inicio_prev), b = diaN(e.fim_prev);
+      const esq = a != null ? E.pos(a) : 0, dir = b != null ? E.pos(b) : esq;
+      const real = (e.inicio_real ? 'Início real: ' + esc(dataBR(e.inicio_real)) : '') + (e.inicio_real && e.fim_real ? ' · ' : '') + (e.fim_real ? 'Término real: ' + esc(dataBR(e.fim_real)) : '');
+      return '<li class="et"><div class="et-h"><h3>' + esc(e.nome) + '</h3>' + selo(st[0], st[1]) + '</div>' +
+        '<div class="et-q"><span class="et-rot">Quando</span><div class="et-tr" role="img" aria-label="Posição da etapa na linha do tempo"><span class="et-fx" style="left:' + larg(esq) + '%;width:' + larg(Math.max(0, dir - esq)) + '%"><i style="width:' + larg(p) + '%"></i></span>' +
+        '<i class="et-mk" style="left:' + larg(E.pos(E.hoje)) + '%"></i>' + (E.meta != null ? '<i class="et-mk meta" style="left:' + larg(E.pos(E.meta)) + '%"></i>' : '') + (E.lim != null ? '<i class="et-mk lim" style="left:' + larg(E.pos(E.lim)) + '%"></i>' : '') + '</div></div>' +
+        '<div class="et-d">Previsto: ' + esc(dataBR(e.inicio_prev)) + ' a ' + esc(dataBR(e.fim_prev)) + (real ? '<br>' + real : '') + (txt(e.obs) ? '<br>' + escObs(e.obs) : '') + '</div>' +
+        '<div class="et-p"><span class="et-rot">Andamento</span><div class="prog" role="img" aria-label="Andamento da etapa"><span style="width:' + larg(p) + '%"></span></div><b>' + String(Math.round(p * 10) / 10).replace('.', ',') + '%</b></div></li>';
+    }).join('') + '</ul>';
+  }
+  const feitas = es.filter(e => situacaoEtapa(e, E.hoje)[1] === 'ok').length;
+  return topo + bloco('', 1, 'Etapas da obra', es.length ? es.length + ' ' + pl(es.length, 'etapa', 'etapas') + ' · ' + feitas + ' ' + pl(feitas, 'concluída', 'concluídas') : '', corpo);
+}
+
+/* ── 5. Documentos (v1.3) ── */
+/* validade de alvará ou licença, contada pela data do APARELHO de quem vê (como as parcelas): a mesma regra do build
+   (situacao_validade, em build/publica.py), que avisa antes de publicar. null = documento sem validade */
+function situacaoValidade(iso, hoje) {
+  const n = diaN(iso);
+  if (n == null) return null;
+  const d = n - hoje;
+  if (d < 0) return { t: 'Vencido', cls: 'er', d: d };
+  if (d === 0) return { t: 'Vence hoje', cls: 'al', d: d };
+  if (d <= DIAS_AVISO_VALIDADE) return { t: 'Vence em ' + d + ' ' + pl(d, 'dia', 'dias'), cls: 'al', d: d };
+  return { t: 'Válido até ' + dataBR(iso), cls: 'ok', d: d };
+}
+const tipoDoc = dc => (typeof dc.tipo === 'string' && Object.prototype.hasOwnProperty.call(TIPO_DOC, dc.tipo) ? dc.tipo : SECAO_DOC[dc.secao].tipo);
+function cartaoDocumento(dc, hoje) {
+  const an = S.anexo['d:' + dc.id], tipo = an ? an.tipo : tipoDoc(dc), n = an ? an.paginas.length : 0;
+  const titulo = txt(dc.titulo) || TIPO_DOC[tipo], sv = situacaoValidade(dc.validade, hoje);
+  // a data da validade vai numa linha própria quando o selo não a mostra ("Vencido", "Vence em N dias")
+  const quando = (dataBR(dc.data) ? '<span class="dc-d">Data do documento: ' + esc(dataBR(dc.data)) + '</span>' : '') +
+    (sv && sv.cls !== 'ok' ? '<span class="dc-d">Validade: ' + esc(dataBR(dc.validade)) + '</span>' : '');
+  const selos = (an ? '' : selo('Aguardando documento', 'oco')) + (sv ? selo(sv.t, sv.cls) : '');
+  const miolo = '<span class="dc-ic">' + IC.doc + '</span><span class="dc-c"><span class="dc-k">' + esc(TIPO_DOC[tipo]) + (n ? ' · ' + n + ' ' + pl(n, 'página', 'páginas') : '') + '</span>' +
+    '<span class="dc-t">' + esc(titulo) + '</span>' + quando + (selos ? '<span class="dc-s">' + selos + '</span>' : '') + '</span>';
+  const o = dc.orcamento_id != null ? S.orc[dc.orcamento_id] : null;
+  return '<li class="dc' + (an ? '' : ' esp') + '">' +
+    (an ? '<button type="button" class="dc-abre" data-anexo="d:' + esc(dc.id) + '">' + miolo + '<span class="dc-ver" aria-hidden="true">' + IC.prox + '</span></button>'
+        : '<div class="dc-abre">' + miolo + '</div>') +
+    (txt(dc.obs) ? '<p class="dc-obs">' + escObs(dc.obs) + '</p>' : '') +
+    (o ? '<div class="dc-pe"><button type="button" class="bt lk" data-ir="gastos" data-rola="orc-' + esc(o.id) + '">Ver orçamento ' + IC.seta + '</button></div>' : '') + '</li>';
+}
+function abaDocumentos() {
+  const docs = S.p.documentos, hoje = hojeN(), total = docs.length;
+  const indice = '<div class="ds-idx">' + SECOES_DOC.map(s => {
+    const lst = docs.filter(x => x.secao === s[0]);
+    const sit = lst.map(x => situacaoValidade(x.validade, hoje)).filter(v => v && v.cls !== 'ok');
+    const cls = sit.some(v => v.cls === 'er') ? 'er' : sit.length ? 'al' : '';
+    return '<button type="button" class="ds-i' + (lst.length ? '' : ' vz') + '" data-ir="documentos" data-rola="ds-' + s[0] + '"><span class="kl">' + esc(s[1]) + '</span><b>' + lst.length + '</b>' +
+      (cls ? ponto(cls) + '<span class="so-leitor">' + (cls === 'er' ? ' — há documento vencido' : ' — há documento perto de vencer') + '</span>' : '') + '</button>';
+  }).join('') + '</div>';
+  const topo = bloco('', 0, 'Documentos', total ? total + ' ' + pl(total, 'documento', 'documentos') + ' · ' + (ehMouse() ? 'clique' : 'toque') + ' em um documento para abrir' : 'Os documentos entram aqui conforme forem enviados', indice);
+  return topo + SECOES_DOC.map((s, i) => {
+    const lst = docs.filter(x => x.secao === s[0]), q = lst.length, ag = lst.filter(x => !S.anexo['d:' + x.id]).length;
+    // seção vazia: o contador diz "Nenhum documento anexado ainda" e uma linha curta diz o que entra ali (sem a caixa tracejada)
+    const sub = q ? q + ' ' + pl(q, 'documento', 'documentos') + (ag ? ' · ' + ag + ' aguardando' : '') : 'Nenhum documento anexado ainda';
+    const corpo = q ? '<ul class="dcs">' + lst.map(x => cartaoDocumento(x, hoje)).join('') + '</ul>' : '<p class="ds-vz">' + esc(s[3]) + '</p>';
+    return '<section class="cx ds-sec" id="ds-' + s[0] + '" style="--i:' + (i + 1) + '"><div class="cx-h"><h2 class="t">' + esc(s[1]) + '</h2><p class="cx-s">' + sub + '</p></div>' + corpo + '</section>';
+  }).join('');
+}
+/* Painel: alvará ou licença vencido ou a 30 dias ou menos do vencimento (pela data do aparelho) → aviso curto no topo */
+function blocoValidade() {
+  const hoje = hojeN(), MAX = 3;
+  const lst = S.p.documentos.map(x => ({ x: x, v: situacaoValidade(x.validade, hoje) })).filter(o => o.v && o.v.cls !== 'ok').sort((a, b) => a.v.d - b.v.d);
+  if (!lst.length) return '';
+  const ven = lst.filter(o => o.v.cls === 'er').length, perto = lst.length - ven;
+  const sub = (ven ? ven + ' ' + pl(ven, 'vencido', 'vencidos') : '') + (ven && perto ? ' · ' : '') + (perto ? perto + ' ' + pl(perto, 'vence', 'vencem') + ' em até ' + DIAS_AVISO_VALIDADE + ' dias' : '');
+  const itens = lst.slice(0, MAX).map(o => '<li>' + selo(o.v.t, o.v.cls) + '<span>' + esc(txt(o.x.titulo) || 'Documento') + '<small>' + esc(SECAO_DOC[o.x.secao].titulo) + '</small></span></li>').join('') +
+    (lst.length > MAX ? '<li><span class="al-mais">e mais ' + (lst.length - MAX) + '</span></li>' : '');
+  const corpo = '<ul class="al-l">' + itens + '</ul><div class="mais"><button type="button" class="bt lk" data-ir="documentos" data-rola="ds-' + esc(lst[0].x.secao) + '">Ver os documentos ' + IC.seta + '</button></div>';
+  return bloco('z', 0, 'Validade de documentos', sub, corpo, 'alerta' + (ven ? ' er' : ''));
+}
+
+/* ── rodapé ── */
+function rodape() {
+  const p = S.p, g = geradoEm(p.gerado_em);
+  $('#rod').innerHTML = '<div class="rod-l"></div>' +
+    (g ? '<div>Atualizado em <b>' + g.data + ' às ' + g.hora + '</b></div>' : '') +
+    (txt(p.config.responsavel) ? '<div>Responsável: ' + esc(p.config.responsavel) + '</div>' : '') +
+    '<div class="sit" id="rod-sit"></div>' +
+    '<div class="slogan">Seu carro limpo em 5 minutos</div>';
+  situacao(S.situacao);
+}
+function situacao(s) {
+  S.situacao = s;
+  const el = $('#rod-sit');
+  if (!el) return;
+  el.innerHTML = s === 'falha'
+    ? ponto('al') + 'Sem conexão no momento: a página mostra os dados da última atualização e tenta novamente de forma automática.'
+    : ponto('ok') + 'A página verifica automaticamente, a cada 5 minutos, se há dados novos.';
+}
+let tAviso = 0;
+function avisa(texto, ms) {
+  const el = $('#aviso');
+  el.textContent = texto;
+  el.classList.add('on');
+  clearTimeout(tAviso);
+  tAviso = setTimeout(() => el.classList.remove('on'), ms || 6000);
+}
+
+/* ════════════════ abas ════════════════ */
+const ABAS = ['painel', 'aportes', 'gastos', 'cronograma', 'documentos'];
+function abaVisivel(bt) {       // barra de abas mais larga que a tela (aparelho com menos de 360 px): a aba escolhida vem para dentro
+  const barra = $('.abas-in');
+  if (barra.scrollWidth <= barra.clientWidth + 1) return;
+  const rb = bt.getBoundingClientRect(), rc = barra.getBoundingClientRect();
+  if (rb.left < rc.left) barra.scrollLeft -= rc.left - rb.left + 8;
+  else if (rb.right > rc.right) barra.scrollLeft += rb.right - rc.right + 8;
+}
+function mostraAba(aba, opc) {
+  if (ABAS.indexOf(aba) < 0) aba = 'painel';
+  const mudou = S.aba !== aba;
+  S.aba = aba;
+  ABAS.forEach(a => {
+    const bt = $('#aba-' + a), pn = $('#p-' + a), on = a === aba;
+    bt.setAttribute('aria-selected', on ? 'true' : 'false');
+    bt.tabIndex = on ? 0 : -1;
+    pn.hidden = !on;
+    if (on) abaVisivel(bt);
+  });
+  try { history.replaceState(history.state, '', '#' + aba); } catch (e) { /* sem histórico: segue */ }
+  if (aba === 'gastos') medeTotal();
+  if (opc && opc.rola) {
+    const alvo = document.getElementById(opc.rola);
+    if (alvo) {
+      const y = alvo.getBoundingClientRect().top + window.scrollY - $('.abas').offsetHeight - 12;
+      window.scrollTo(0, Math.max(0, y));
+      if (alvo.classList.contains('orc')) {       // "Ver orçamento" (aba Documentos): o cartão do orçamento pisca o contorno uma vez
+        alvo.classList.remove('realce'); void alvo.offsetWidth; alvo.classList.add('realce');
+        setTimeout(() => alvo.classList.remove('realce'), 2000);
+      }
+      return;
+    }
+  }
+  if (mudou || (opc && opc.topo)) {
+    const y = $('.cab').getBoundingClientRect().bottom + window.scrollY;
+    if (window.scrollY > y) window.scrollTo(0, y);
+  }
+}
+
+/* ════════════════ janelas (detalhe e visualizador) ════════════════ */
+const pilha = [];
+let voltando = 0;
+function pintaFundo() {       // a faixa reservada à barra de rolagem acompanha a janela aberta (escurecida no detalhe, escura no visualizador)
+  const topo = pilha[pilha.length - 1], h = document.documentElement;
+  h.classList.toggle('janela', !!topo);
+  h.classList.toggle('escura', !!topo && topo.el.classList.contains('visor'));
+}
+function empilha(m) {
+  m.foco = document.activeElement;
+  pilha.push(m);
+  $('#modais').appendChild(m.el);
+  document.body.classList.add('travado');
+  pintaFundo();
+  // cada janela tem uma entrada no histórico ("voltar" fecha a janela); ao reabrir depois de uma troca de dados a entrada já existe
+  const st = history.state;
+  if (!(m.reusa && st && st.k === FICHA && st.m >= pilha.length)) {
+    try { history.pushState({ m: pilha.length, k: FICHA }, ''); } catch (e) { /* sem histórico: fecha pelo botão */ }
+  }
+  const alvo = $('[data-foco]', m.el) || m.el;
+  requestAnimationFrame(() => { try { alvo.focus({ preventScroll: true }); } catch (e) { /* foco é opcional */ } });
+}
+function desempilha() {
+  const m = pilha.pop();
+  if (!m) return;
+  if (m.aoFechar) m.aoFechar();
+  m.el.remove();
+  if (!pilha.length) document.body.classList.remove('travado');
+  pintaFundo();
+  if (m.foco && m.foco.isConnected) { try { m.foco.focus({ preventScroll: true }); } catch (e) { /* foco é opcional */ } }
+  if (!pilha.length && S.pend) { const p = S.pend; S.pend = null; trocaDados(p); }
+}
+function fechaTopo() {
+  if (!pilha.length || voltando) return;
+  const st = history.state;
+  if (st && st.k === FICHA && st.m === pilha.length) {
+    voltando = setTimeout(() => { voltando = 0; desempilha(); }, 500);      // rede de segurança se o navegador não avisar
+    history.back();
+  } else desempilha();
+}
+function fechaTudo(vaiReabrir) {      // vaiReabrir: as janelas voltam em seguida e reaproveitam as entradas do histórico
+  clearTimeout(voltando); voltando = 0;
+  const n = pilha.length, st = history.state;
+  while (pilha.length) desempilha();
+  if (!vaiReabrir && n && st && st.k === FICHA && st.m === n) { try { history.go(-n); } catch (e) { /* sem histórico: segue */ } }
+}
+window.addEventListener('popstate', e => {
+  clearTimeout(voltando); voltando = 0;
+  const alvo = e.state && e.state.k === FICHA ? (e.state.m || 0) : 0;
+  if (pilha.length && alvo >= pilha.length) {      // entrada antiga do histórico: "voltar" sempre fecha a janela de cima
+    desempilha();
+    try { history.replaceState(pilha.length ? { m: pilha.length, k: FICHA } : null, ''); } catch (x) { /* sem histórico: segue */ }
+    return;
+  }
+  while (pilha.length > alvo) desempilha();
+});
+document.addEventListener('keydown', e => {
+  const m = pilha[pilha.length - 1];
+  if (!m) return;
+  if (e.key === 'Escape') { e.preventDefault(); fechaTopo(); return; }
+  if (e.key === 'Tab') {
+    const f = $$('a[href],button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])', m.el).filter(x => x.offsetParent !== null);
+    if (!f.length) { e.preventDefault(); return; }
+    const pri = f[0], ult = f[f.length - 1], at = document.activeElement;
+    if (!m.el.contains(at)) { e.preventDefault(); pri.focus(); }
+    else if (e.shiftKey && at === pri) { e.preventDefault(); ult.focus(); }
+    else if (!e.shiftKey && at === ult) { e.preventDefault(); pri.focus(); }
+    return;
+  }
+  if (m.tecla) m.tecla(e);
+});
+function cria(html) { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
+/* Visualizador fechado pelo toque em si (botão Fechar ou toque fora do documento — ver abreVisor): o "click" que o navegador
+   ainda manda por esse mesmo toque pode chegar com a janela já fechada e cair no que estava embaixo dela (o detalhe do gasto,
+   a miniatura, o botão Sair). Por um instante, nenhum clique vale.
+   O instante é contado pela HORA DO PRÓPRIO EVENTO (horaDe), não pela hora em que o código roda: o "click" de um toque traz a
+   hora do toque, mesmo quando o aparelho trava e só o entrega muito depois — com o relógio da entrega, uma trava de mais de
+   350 ms deixava o clique passar (ensaio em build/_previa/v12-final/01-reproducao-antes.txt). */
+const horaDe = e => (e && e.timeStamp > 0 ? e.timeStamp : performance.now());
+let semCliqueAte = 0;
+document.addEventListener('click', e => { if (horaDe(e) < semCliqueAte) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* páginas dos documentos: baixadas e descriptografadas só quando pedidas; ficam na memória enquanto a página está aberta */
+function urlPagina(caminho, tipo) {
+  if (!RE_PAG.test(caminho) || !S.chave) return Promise.reject(erro('formato'));
+  if (!S.urls.has(caminho)) {
+    const pr = (async () => {
+      const claro = await abre(S.chave, await baixa(caminho, false));
+      return URL.createObjectURL(new Blob([claro], { type: tipo || 'image/jpeg' }));
+    })();
+    S.urls.set(caminho, pr);
+    pr.catch(() => { if (S.urls.get(caminho) === pr) S.urls.delete(caminho); });
+  }
+  return S.urls.get(caminho);
+}
+function soltaUrls() {
+  S.urls.forEach(pr => pr.then(u => URL.revokeObjectURL(u)).catch(() => {}));
+  S.urls.clear();
+}
+/* Uma página de nota sumiu do servidor (404): quase sempre o painel acabou de ser republicado e as páginas mudaram de nome.
+   Busca os dados novos na hora; se vieram, fecha as janelas, aplica e reabre o que estava aberto. → true se atualizou. */
+let renovando = null;
+function renova() {
+  if (!renovando) {
+    const fim = v => { renovando = null; return v === true; };
+    renovando = (async () => {
+      await confere();
+      if (!S.pend || !pilha.length) return false;
+      const abertas = pilha.map(m => (m.onde ? m.onde() : null)).filter(Boolean);
+      fechaTudo(true);                     // ao fechar a última janela os dados novos entram e aparece "Dados atualizados"
+      abertas.forEach(o => {
+        if (o.visor) {
+          const d = o.anexo ? S.anexo[o.anexo] : (S.gasto[o.g] ? S.gasto[o.g]._docs[o.nota] : null);
+          if (d) abreVisor(d, o.pag, o.anexo ? { anexo: o.anexo } : { g: o.g, nota: o.nota }, true);
+        } else if (S.gasto[o.g]) abreGasto(o.g, true);
+      });
+      return true;
+    })().then(fim, fim);
+  }
+  return renovando;
+}
+
+/* detalhe do gasto */
+function abreGasto(id, semRenovar) {
+  const g = S.gasto[id];
+  if (!g) return;
+  const pg = pagador(g.pago_por), o = g.orcamento_id ? S.orc[g.orcamento_id] : null, MAXP = 4;
+  const linhas = [
+    ['Data', esc(quando(g))],
+    txt(g.fornecedor) ? ['Fornecedor', esc(g.fornecedor)] : null,
+    ['Categoria', esc(g.categoria)],
+    ['Quem pagou', ponto(pg.cls) + esc(pg.nome)],
+    o ? ['Orçamento', esc(o.item)] : null,
+    ['Observação', txt(g.obs) ? escObs(g.obs) : '<span class="mut">Sem observação</span>']
+  ].filter(Boolean).map(l => '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>').join('');
+  let notas;
+  if (!g._docs.length) {
+    notas = g._semNota
+      ? vazio('pasta', 'Documento não se aplica', 'Lançamento coberto pelos aportes iniciais dos sócios: não há documento a anexar aqui.', true)
+      : g._motivo
+      ? '<div class="vazio min semc">' + selo('Sem comprovante', '') + '<p>Este gasto não terá documento anexado.</p><p>Motivo: ' + esc(g._motivo) + '</p></div>'
+      : vazio('pasta', 'Documento ainda não anexado', 'Assim que a nota fiscal ou o comprovante de pagamento for enviado, ele aparece aqui.', true);
+  } else {
+    notas = g._docs.map((d, i) => {
+      const n = d.paginas.length, mostra = d.paginas.slice(0, n > MAXP ? MAXP - 1 : MAXP);
+      return '<div class="nt"><div class="nt-t"><span>' + (d.rotulo ? '<span class="nt-k">' + esc(d.rotulo) + '</span>' : '') + esc(d.titulo) + '</span><small>' + n + ' ' + pl(n, 'página', 'páginas') + '</small></div><div class="thumbs">' +
+        mostra.map((c, j) => '<button type="button" class="thumb" data-nota="' + i + '" data-pag="' + j + '" aria-label="Abrir a página ' + (j + 1) + ' de ' + n + ' — ' + esc(d.titulo) + '"><span class="th-e"><span class="gira esc"></span></span><span class="th-n">' + (j + 1) + '/' + n + '</span></button>').join('') +
+        (n > mostra.length ? '<button type="button" class="thumb mais-p" data-nota="' + i + '" data-pag="' + mostra.length + '">+ ' + (n - mostra.length) + ' ' + pl(n - mostra.length, 'página', 'páginas') + '</button>' : '') +
+        '</div></div>';
+    }).join('');
+  }
+  const el = cria('<div class="modal"><div class="folha" role="dialog" aria-modal="true" aria-labelledby="fg-t" tabindex="-1" data-foco>' +
+    '<div class="folha-top"><span class="chip">' + esc(g.categoria) + '</span><button type="button" class="fx" data-fecha aria-label="Fechar">' + IC.x + '</button></div>' +
+    '<h2 id="fg-t">' + esc(g.descricao) + '</h2><p class="folha-v">' + brlG(g.valor) + '</p><dl class="ficha">' + linhas + '</dl>' +
+    '<section class="notas"><h3 class="t3">' + IC.doc + 'Nota fiscal ou comprovante</h3>' + notas + '</section></div></div>');
+  let vivo = true;
+  const aberto = performance.now();
+  el.addEventListener('click', e => {
+    if (performance.now() - aberto < 350) return;       // 2º toque de um toque duplo: não fecha nem abre nada por engano
+    if (e.target === el || e.target.closest('[data-fecha]')) { fechaTopo(); return; }
+    const th = e.target.closest('[data-nota]');
+    if (th) abreVisor(g._docs[+th.dataset.nota], +th.dataset.pag, { g: g.id, nota: +th.dataset.nota });
+  });
+  empilha({ el: el, reusa: !!semRenovar, aoFechar() { vivo = false; }, onde: () => ({ g: g.id }) });
+  const semMiniatura = th => { const e = $('.th-e', th); if (vivo && e) e.textContent = ehMouse() ? 'Clique para abrir' : 'Toque para abrir'; };
+  $$('.thumb[data-nota]:not(.mais-p)', el).forEach(th => {
+    const d = g._docs[+th.dataset.nota], c = d.paginas[+th.dataset.pag];
+    urlPagina(c, d.mime).then(u => {
+      if (!vivo) return;
+      const im = new Image();
+      im.alt = '';
+      im.onload = () => { const e = $('.th-e', th); if (e) e.remove(); th.insertBefore(im, th.firstChild); };
+      im.onerror = () => semMiniatura(th);
+      im.src = u;
+    }).catch(e => {
+      if (!vivo) return;
+      if (e && e.tipo === 'ausente' && !semRenovar) renova().then(ok => { if (!ok) semMiniatura(th); });
+      else semMiniatura(th);
+    });
+  });
+}
+
+/* visualizador: várias páginas, zoom por pinça, duplo toque, roda do mouse ou botões; abrir em nova aba */
+function abreVisor(doc, i0, origem, semRenovar) {
+  if (!doc || !doc.paginas.length) return;
+  const pags = doc.paginas, varias = pags.length > 1, aberto = performance.now();
+  let i = Math.min(Math.max(i0 || 0, 0), pags.length - 1), s = 1, tx = 0, ty = 0, bw = 0, bh = 0, vivo = true, pedido = 0;
+  const el = cria('<div class="visor" role="dialog" aria-modal="true" aria-label="' + esc(doc.titulo) + '">' +
+    '<div class="vs-top"><div class="vs-t"><b>' + esc(doc.titulo) + '</b><span class="vs-s"><span class="vs-k">' + esc(doc.rotulo) + '</span><span class="vs-pg" aria-live="polite"></span></span></div>' +
+    '<button type="button" class="vb" data-a="menos" aria-label="Diminuir o zoom">' + IC.menos + '</button>' +
+    '<button type="button" class="vb" data-a="mais" aria-label="Aumentar o zoom">' + IC.mais + '</button>' +
+    '<a class="vb vs-nova" target="_blank" rel="noopener" aria-label="Abrir esta página em nova aba" title="Abrir em nova aba" aria-disabled="true">' + IC.fora + '</a>' +
+    '<button type="button" class="vb" data-a="fechar" data-foco aria-label="Fechar">' + IC.x + '</button></div>' +
+    '<div class="vs-palco"><img alt="" hidden draggable="false"><div class="vs-msg"></div>' +
+    '<div class="vs-dica">' + (ehMouse() ? 'Clique duas vezes ou use a roda do mouse para ampliar' : 'Toque duas vezes ou use a pinça para ampliar') + '</div></div>' +
+    '<div class="vs-pe"' + (varias ? '' : ' hidden') + '>' +
+    '<button type="button" class="vs-nav ant" data-a="ant" aria-label="Página anterior"' + (varias ? '' : ' hidden') + '>' + IC.ant + '</button>' +
+    '<span class="vs-pe-n" aria-hidden="true"></span>' +
+    '<button type="button" class="vs-nav prox" data-a="prox" aria-label="Próxima página"' + (varias ? '' : ' hidden') + '>' + IC.prox + '</button></div></div>');
+  const palco = $('.vs-palco', el), img = $('img', palco), msg = $('.vs-msg', el), pg = $('.vs-pg', el), nova = $('.vs-nova', el);
+  const bA = $('.vs-nav.ant', el), bP = $('.vs-nav.prox', el), dica = $('.vs-dica', el), pgPe = $('.vs-pe-n', el);
+  const tDica = setTimeout(() => { dica.style.opacity = '0'; }, 3200);
+
+  function limita() {
+    const mx = Math.max(0, (bw * s - palco.clientWidth) / 2), my = Math.max(0, (bh * s - palco.clientHeight) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+  }
+  function pinta() { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; palco.classList.toggle('zoom', s > 1.01); }
+  /* teto do zoom: o bastante para cada ponto da imagem ocupar 1,5 px de tela — 6× numa página comum; uma folha grande (planta
+     em A1, com 4000 px) aparece muito reduzida para caber na tela e pede mais, até 16×. Vale para o botão +, a roda do mouse,
+     o toque duplo, a pinça e o teclado: todos passam por zoom(). */
+  function teto() { const nw = img.naturalWidth; return nw && bw ? Math.min(16, Math.max(6, 1.5 * nw / bw)) : 6; }
+  function ajusta() {
+    const nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !nh) return;
+    const k = Math.min((palco.clientWidth - 16) / nw, (palco.clientHeight - 16) / nh, 1);
+    bw = Math.max(1, nw * k); bh = Math.max(1, nh * k);
+    img.style.width = bw + 'px'; img.style.height = bh + 'px';
+    s = Math.min(s, teto());                 // a janela mudou de tamanho (aparelho virado): o zoom não fica acima do teto novo
+    limita(); pinta();
+  }
+  function zoom(novo, cx, cy) {            // cx, cy: ponto fixo, medido a partir do centro do palco
+    novo = Math.min(teto(), Math.max(1, novo));
+    const k = novo / s;
+    tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; s = novo;
+    if (s <= 1.01) { s = 1; tx = 0; ty = 0; }
+    limita(); pinta();
+    dica.style.opacity = '0';
+  }
+  async function mostra() {
+    const meu = ++pedido;
+    s = 1; tx = 0; ty = 0;
+    pg.textContent = 'Página ' + (i + 1) + ' de ' + pags.length;
+    pgPe.textContent = (i + 1) + ' de ' + pags.length;
+    bA.disabled = i === 0; bP.disabled = i === pags.length - 1;
+    img.hidden = true; nova.removeAttribute('href'); nova.setAttribute('aria-disabled', 'true');
+    msg.innerHTML = '<span class="gira"></span><span>Abrindo a página…</span>'; msg.hidden = false;
+    try {
+      const u = await urlPagina(pags[i], doc.mime);
+      if (meu !== pedido || !vivo) return;
+      img.onload = () => { if (meu !== pedido || !vivo) return; img.hidden = false; msg.hidden = true; ajusta(); };
+      img.onerror = () => { if (meu === pedido && vivo) falhou(null); };
+      img.alt = doc.titulo + ' — página ' + (i + 1) + ' de ' + pags.length;
+      img.src = u;
+      nova.href = u; nova.removeAttribute('aria-disabled');
+      if (i + 1 < pags.length) urlPagina(pags[i + 1], doc.mime).catch(() => {});
+    } catch (e) { if (meu === pedido && vivo) falhou(e); }
+  }
+  function falhou(e) {
+    const sumiu = !!(e && e.tipo === 'ausente');
+    const explica = () => {
+      if (!vivo) return;
+      msg.innerHTML = '<span>' + (sumiu ? 'Esta página não está disponível no momento. Tente novamente em instantes.' : 'Não foi possível abrir esta página. Verifique a conexão.') +
+        '</span><button type="button" class="bt" data-a="de-novo">Tentar novamente</button>';
+    };
+    img.hidden = true; msg.hidden = false;
+    if (S.pend) { fechaTudo(); return; }  // os dados mudaram enquanto a nota estava aberta: recarrega e avisa
+    if (sumiu && !semRenovar) {           // a página mudou de nome no servidor: o painel foi republicado
+      msg.innerHTML = '<span class="gira"></span><span>O painel foi atualizado. Abrindo de novo…</span>';
+      renova().then(ok => { if (!ok) explica(); });
+    } else explica();
+  }
+  function vai(d) { const n = i + d; if (n < 0 || n >= pags.length) return; i = n; mostra(); }
+
+  function aciona(a) {
+    if (a === 'fechar') fechaTopo();
+    else if (a === 'mais') zoom(s * 1.5, 0, 0);
+    else if (a === 'menos') zoom(s / 1.5, 0, 0);
+    else if (a === 'ant' || a === 'prox') vai(a === 'ant' ? -1 : 1);
+    else if (a === 'de-novo') mostra();
+  }
+  let navToque = -1e9;                    // hora do toque (pointerup) que acionou um botão: o clique que vier desse toque é ignorado
+  el.addEventListener('click', e => {     // mouse, teclado (Enter e espaço) e leitor de tela chegam por aqui
+    const b = e.target.closest('[data-a]');
+    if (!b || performance.now() - aberto < 350) return;       // 2º toque de um toque duplo na miniatura: não aciona nada
+    if (b.dataset.a !== 'de-novo' && horaDe(e) - navToque <= 700) return;
+    aciona(b.dataset.a);
+  });
+  /* setas, Fechar, + e −: logo depois de deslizar a página ou de arrastar a folha ampliada, alguns navegadores engolem o "click"
+     do primeiro toque (o toque só "para" o movimento); o toque em si resolve */
+  [bA, bP].concat($$('.vs-top button[data-a]', el)).forEach(bt => {
+    let desce = null;
+    bt.addEventListener('pointerdown', e => { desce = e.pointerType === 'mouse' ? null : { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+    bt.addEventListener('pointercancel', () => { desce = null; });
+    bt.addEventListener('pointerup', e => {
+      const d = desce; desce = null;
+      if (!d || d.id !== e.pointerId || bt.disabled || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || performance.now() - aberto < 350) return;
+      navToque = horaDe(e);
+      if (bt.dataset.a === 'fechar') semCliqueAte = navToque + 350;       // o "click" deste toque não vale para o que está embaixo da janela
+      aciona(bt.dataset.a);
+    });
+  });
+
+  /* gestos: um dedo arrasta (com zoom) ou troca de página (sem zoom); dois dedos = pinça; toque duplo alterna o zoom */
+  const pts = new Map();
+  let gesto = null, ultT = 0, ultX = 0, ultY = 0;
+  const centro = () => { const r = palco.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  palco.addEventListener('pointerdown', e => {
+    if (e.button > 0 || e.target.closest('button,a')) return;
+    try { palco.setPointerCapture(e.pointerId); } catch (x) { /* segue sem captura */ }
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) gesto = { um: true, x0: e.clientX, y0: e.clientY, tx0: tx, ty0: ty, t0: performance.now(), moveu: false, alvo: e.target };
+    else if (pts.size === 2) { const v = Array.from(pts.values()); gesto = { um: false, d0: Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) || 1, s0: s }; }
+  });
+  palco.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId) || !gesto) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!gesto.um && pts.size >= 2) {
+      const v = Array.from(pts.values()), c = centro();
+      zoom(gesto.s0 * Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) / gesto.d0, (v[0].x + v[1].x) / 2 - c.x, (v[0].y + v[1].y) / 2 - c.y);
+    } else if (gesto.um) {
+      const dx = e.clientX - gesto.x0, dy = e.clientY - gesto.y0;
+      if (Math.hypot(dx, dy) > 8) gesto.moveu = true;
+      if (s > 1 && gesto.moveu) { tx = gesto.tx0 + dx; ty = gesto.ty0 + dy; limita(); pinta(); }
+    }
+  });
+  function solta(e) {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    const g = gesto;
+    if (pts.size === 1) { const v = Array.from(pts.values())[0]; gesto = { um: true, x0: v.x, y0: v.y, tx0: tx, ty0: ty, t0: 0, moveu: true, alvo: null }; return; }
+    if (pts.size > 0) return;
+    gesto = null;
+    if (!g || !g.um || e.type !== 'pointerup') return;
+    const dx = e.clientX - g.x0, dy = e.clientY - g.y0, agora = performance.now(), dt = agora - g.t0;
+    if (!g.moveu && dt < 500) {
+      if (g.alvo === img) {
+        if (agora - ultT < 340 && Math.hypot(e.clientX - ultX, e.clientY - ultY) < 40) { const c = centro(); zoom(s > 1 ? 1 : Math.max(2.5, teto() / 2.8), e.clientX - c.x, e.clientY - c.y); ultT = 0; }
+        else { ultT = agora; ultX = e.clientX; ultY = e.clientY; }
+      } else if ((g.alvo === palco || g.alvo === msg) && agora - aberto > 400) {       // toque fora da imagem fecha
+        if (e.pointerType !== 'mouse') semCliqueAte = horaDe(e) + 350;      // … e o "click" desse toque não vale para o que está embaixo da janela
+        fechaTopo();
+      }
+    } else if (s === 1 && g.t0 && Math.abs(dx) > 60 && Math.abs(dy) < 60 && dt < 700) vai(dx < 0 ? 1 : -1);
+  }
+  palco.addEventListener('pointerup', solta);
+  palco.addEventListener('pointercancel', solta);
+  palco.addEventListener('wheel', e => { e.preventDefault(); const c = centro(); zoom(s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX - c.x, e.clientY - c.y); }, { passive: false });
+  /* celular: título que não cabe nas três linhas ao lado dos botões passa para uma linha própria, abaixo deles (CSS .tit-longo) */
+  const titEl = $('.vs-t b', el);
+  function cabeTitulo() {
+    el.classList.remove('tit-longo');
+    if (titEl.scrollHeight > titEl.clientHeight + 1) el.classList.add('tit-longo');
+  }
+  const aoRedimensionar = () => { cabeTitulo(); if (!img.hidden) ajusta(); };
+  window.addEventListener('resize', aoRedimensionar);
+
+  empilha({
+    el: el,
+    reusa: !!semRenovar,
+    onde: () => (origem ? Object.assign({ visor: true, pag: i }, origem) : null),
+    aoFechar() { vivo = false; clearTimeout(tDica); window.removeEventListener('resize', aoRedimensionar); },
+    tecla(e) {
+      if (e.key === 'ArrowLeft') vai(-1);
+      else if (e.key === 'ArrowRight') vai(1);
+      else if (e.key === '+' || e.key === '=') zoom(s * 1.5, 0, 0);
+      else if (e.key === '-') zoom(s / 1.5, 0, 0);
+      else if (e.key === '0') zoom(1, 0, 0);
+    }
+  });
+  cabeTitulo();
+  mostra();
+}
+
+/* ════════════════ acesso ════════════════ */
+function telaAcesso(modo, msg, opc) {
+  const form = $('#ac-form'), er = $('#ac-erro'), info = $('#ac-info');
+  $('#ac-abrindo').hidden = modo !== 'abrindo';
+  $('#ac-bloq').hidden = modo !== 'bloqueado';
+  form.hidden = modo !== 'form';
+  if (modo !== 'form') return;
+  info.hidden = !(opc && opc.info);
+  info.textContent = opc && opc.info ? msg : '';
+  er.hidden = !(msg && !(opc && opc.info));
+  er.innerHTML = '';
+  if (msg && !(opc && opc.info)) {
+    const d = document.createElement('div');
+    d.textContent = msg;
+    er.appendChild(d);
+    if (opc && opc.tentar) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bt'; b.textContent = 'Tentar novamente';
+      b.addEventListener('click', opc.tentar);
+      d.appendChild(document.createElement('br')); d.appendChild(b);
+    }
+  }
+}
+function ocupaBotao(sim) {
+  const b = $('#ac-entrar');
+  b.disabled = sim;
+  b.innerHTML = sim ? '<span class="gira"></span>Abrindo…' : 'Entrar';
+}
+const MSG = {
+  rede: 'Não foi possível carregar os dados. Verifique a conexão e tente novamente.',
+  ausente: 'Os dados do painel ainda não estão disponíveis neste endereço. Tente novamente em instantes.',
+  senha: 'Senha incorreta. Confira e tente novamente.',
+  formato: 'Os dados chegaram incompletos. Atualize a página e tente novamente.'
+};
+function escondeSenha() {      // o campo sempre volta a esconder a senha (depois de "Mostrar", ao enviar e ao sair)
+  const c = $('#ac-senha'), b = $('#ac-ver');
+  c.type = 'password';
+  b.textContent = 'Mostrar';
+  b.setAttribute('aria-pressed', 'false');
+}
+async function entraComSenha(ev) {
+  ev.preventDefault();
+  if (S.ocupado) return;
+  escondeSenha();
+  const campo = $('#ac-senha'), lembrar = $('#ac-lembrar').checked;
+  let senha = campo.value.trim();
+  try { senha = senha.normalize('NFC'); } catch (e) { /* navegador sem normalize: segue com o texto digitado */ }
+  if (!senha) { telaAcesso('form', 'Digite a senha de acesso.'); campo.focus(); return; }
+  S.ocupado = true; ocupaBotao(true); telaAcesso('form', '');
+  try {
+    const partes = await Promise.all([baixa('dados.enc', true), iteracoes()]);
+    const bytes = partes[0], salt = bytes.slice(0, 16);
+    if (bytes.length < 44) throw erro('formato');
+    const chave = await derivaChave(senha, salt, partes[1]);
+    const p = await abrePayload(chave, bytes);
+    const s64 = b64.para(salt);
+    let semGuardar = false;
+    if (lembrar) semGuardar = !(await guarda.grava(s64, chave)); else await guarda.apaga();
+    campo.value = '';
+    entra(chave, s64, bytes, p);
+    if (semGuardar) avisa('Este navegador não permitiu lembrar o acesso: a senha será pedida na próxima vez.', 9000);
+  } catch (e) {
+    telaAcesso('form', MSG[e && e.tipo] || MSG.formato);
+    if (e && e.tipo === 'senha') { campo.select(); campo.focus(); }
+  } finally { S.ocupado = false; ocupaBotao(false); }
+}
+async function entraComChave(g) {
+  telaAcesso('abrindo');
+  try {
+    const bytes = await baixa('dados.enc', true);
+    if (bytes.length < 44 || b64.para(bytes.subarray(0, 16)) !== g.s) throw erro('senha');
+    const p = await abrePayload(g.k, bytes);
+    $('#ac-lembrar').checked = true;
+    entra(g.k, g.s, bytes, p);
+  } catch (e) {
+    if (e && (e.tipo === 'rede' || e.tipo === 'ausente')) {
+      telaAcesso('form', MSG[e.tipo], { tentar: () => entraComChave(g) });
+      $('#ac-lembrar').checked = true;
+    } else {
+      await guarda.apaga();
+      telaAcesso('form', 'Por segurança, digite a senha de acesso novamente.', { info: true });
+    }
+  }
+}
+function entra(chave, salt, bytes, p) {
+  S.chave = chave; S.salt = salt; S.bytes = bytes; S.situacao = 'ok';
+  S.ultimaBusca = Date.now(); S.horaBusca = horaAgora();
+  try { aplica(p); }
+  catch (e) { S.chave = null; S.p = null; telaAcesso('form', 'Não foi possível exibir os dados. Atualize a página e tente novamente.'); return; }
+  document.documentElement.classList.add('aberto');
+  $('#acesso').hidden = true;
+  $('#app').hidden = false;
+  document.title = 'Painel da obra — São José dos Campos';
+  mostraAba((location.hash || '').slice(1) || 'painel', { topo: true });
+  window.scrollTo(0, 0);
+  clearInterval(S.timer);
+  S.timer = setInterval(confere, INTERVALO);
+}
+function sair(msg) {
+  clearInterval(S.timer); S.timer = 0;
+  guarda.apaga();
+  fechaTudo();
+  soltaUrls();
+  S.chave = null; S.bytes = null; S.p = null; S.salt = ''; S.pend = null;
+  S.socio = Object.create(null); S.gasto = Object.create(null); S.orc = Object.create(null); S.anexo = Object.create(null);
+  S.f = { q: '', cat: '', pag: '', nota: '', ord: 'recentes' };
+  ABAS.forEach(a => { $('#p-' + a).innerHTML = ''; });
+  ['#cab-sub', '#cab-tit', '#cab-atu', '#rod'].forEach(s => { $(s).textContent = ''; });
+  $('#app').hidden = true;
+  $('#acesso').hidden = false;
+  document.documentElement.classList.remove('aberto');
+  $('#ac-senha').value = '';
+  escondeSenha();
+  $('#ac-lembrar').checked = false;
+  document.title = 'Painel da obra — acesso dos sócios';
+  telaAcesso('form', msg || '', { info: !!msg });
+  window.scrollTo(0, 0);
+  try { $('#ac-senha').focus(); } catch (e) { /* foco é opcional */ }
+}
+
+/* ════════════════ atualização automática ════════════════ */
+const horaAgora = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+function trocaDados(p) {
+  const y = window.scrollY;
+  soltaUrls();
+  document.body.classList.add('calmo');            // sem a animação de entrada: a troca é discreta
+  setTimeout(() => document.body.classList.remove('calmo'), 900);
+  try { aplica(p); } catch (e) { return; }
+  mostraAba(S.aba);
+  window.scrollTo(0, y);
+  avisa('Dados atualizados');
+}
+function confere() {          // uma conferência por vez; quem chama enquanto outra está em curso recebe a mesma resposta
+  if (!S.chave) return Promise.resolve();
+  if (!S.conferindo) { const fim = () => { S.conferindo = null; }; S.conferindo = confereAgora().then(fim, fim); }
+  return S.conferindo;
+}
+async function confereAgora() {
+  try {
+    const bytes = await baixa('dados.enc', true);
+    if (!S.chave) return;
+    S.ultimaBusca = Date.now(); S.horaBusca = horaAgora();
+    if (!iguais(bytes, S.bytes)) {
+      if (bytes.length < 44 || b64.para(bytes.subarray(0, 16)) !== S.salt) { sair('O acesso ao painel foi renovado. Digite a senha para continuar.'); return; }
+      let p;
+      try { p = await abrePayload(S.chave, bytes); }
+      catch (e) { if (S.chave && e && e.tipo === 'senha') sair('O acesso ao painel foi renovado. Digite a senha para continuar.'); return; }
+      if (!S.chave) return;                 // saiu enquanto os dados novos eram abertos: nada é redesenhado
+      S.bytes = bytes;
+      if (pilha.length) S.pend = p; else trocaDados(p);
+    }
+    situacao('ok');
+  } catch (e) { if (S.chave) situacao('falha'); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.chave && Date.now() - S.ultimaBusca >= INTERVALO) confere(); });
+window.addEventListener('online', () => { if (S.chave) confere(); });
+
+/* ════════════════ eventos gerais ════════════════ */
+$('#ac-form').addEventListener('submit', entraComSenha);
+$('#ac-ver').addEventListener('click', () => {
+  const c = $('#ac-senha'), b = $('#ac-ver'), ver = c.type === 'password';
+  c.type = ver ? 'text' : 'password';
+  b.textContent = ver ? 'Ocultar' : 'Mostrar';
+  b.setAttribute('aria-pressed', ver ? 'true' : 'false');
+  c.focus();
+});
+$('#bt-sair').addEventListener('click', () => sair(''));
+$('.abas-in').addEventListener('click', e => { const b = e.target.closest('.aba'); if (b) mostraAba(b.dataset.aba); });
+$('.abas-in').addEventListener('keydown', e => {
+  const i = ABAS.indexOf(S.aba);
+  let n = -1;
+  if (e.key === 'ArrowRight') n = (i + 1) % ABAS.length;
+  else if (e.key === 'ArrowLeft') n = (i + ABAS.length - 1) % ABAS.length;
+  else if (e.key === 'Home') n = 0;
+  else if (e.key === 'End') n = ABAS.length - 1;
+  if (n < 0) return;
+  e.preventDefault();
+  mostraAba(ABAS[n]);
+  $('#aba-' + ABAS[n]).focus();
+});
+$('#app').addEventListener('click', e => {
+  const g = e.target.closest('[data-g]');
+  if (g) { abreGasto(g.dataset.g); return; }
+  const ir = e.target.closest('[data-ir]');
+  if (ir) { mostraAba(ir.dataset.ir, { topo: true, rola: ir.dataset.rola }); return; }
+  const an = e.target.closest('[data-anexo]');
+  if (an) { abreVisor(S.anexo[an.dataset.anexo], 0, { anexo: an.dataset.anexo }); return; }
+  if (e.target.closest('[data-limpa]')) {
+    S.f = { q: '', cat: '', pag: '', nota: '', ord: S.f.ord };
+    $('#f-q').value = ''; $('#f-cat').value = ''; $('#f-pag').value = ''; $('#f-nota').value = '';
+    listaGastos();
+  }
+});
+
+/* ════════════════ início ════════════════ */
+(function inicia() {
+  try { if (history.state && history.state.m) history.replaceState(null, ''); } catch (e) { /* sem histórico: segue */ }
+  let moldura = false;      // a página não abre dentro de outra (moldura de terceiros poderia enganar o toque)
+  try { moldura = window.top !== window.self; } catch (e) { moldura = true; }
+  if (moldura || !(window.crypto && crypto.subtle && window.TextEncoder && window.fetch)) { telaAcesso('bloqueado'); return; }
+  telaAcesso('abrindo');
+  guarda.le().catch(() => null).then(g => {
+    if (g && g.k) { entraComChave(g); return; }
+    telaAcesso('form', g && g.vencido ? 'Por segurança, digite a senha de acesso novamente.' : '', { info: !!(g && g.vencido) });
+    try { $('#ac-senha').focus({ preventScroll: true }); } catch (e) { /* foco é opcional */ }
+  });
+})();
+})();
+</script>
+</body>
+</html>
